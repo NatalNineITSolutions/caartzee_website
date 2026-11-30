@@ -32,45 +32,43 @@ interface Plan {
 }
 
 const pricingPlans: Plan[] = [
-  { id: 'starter', name: 'Starter', subtitle: 'For early-stage teams' },
-  { id: 'pro', name: 'Pro', subtitle: 'For growing teams' },
-  { id: 'business', name: 'Business', subtitle: 'For established businesses' },
+  { id: 'starter', name: 'Starter Plan', subtitle: 'Starting at ₹499/month' },
+  { id: 'pro', name: 'Growth Plan', subtitle: 'For scaling stores' },
+  { id: 'business', name: 'Enterprise Plan', subtitle: 'For high-volume retail brands' },
 ];
 
 const pricingPlanData: Record<PlanId, PlanData> = {
   starter: {
-    monthly: 2500,
-    yearly: 25000,
+    monthly: 499,
+    yearly: 4990,
     activeCount: 5,
     description:
-      'Big sound in a small package. The S1 is a sleek, portable Bluetooth speaker with rich audio and all-day battery life',
+      'Build your online business without unnecessary complexity. Includes online storefront, product management, and payment integrations.',
   },
   pro: {
-    monthly: 4190,
-    yearly: 41900,
-    activeCount: 7,
+    monthly: 1499,
+    yearly: 14990,
+    activeCount: 6,
     description:
-      'Built for growing teams with advanced automation, priority workflows, and deeper analytics to keep everything moving.',
+      'Designed for growing brands that need WhatsApp commerce via Caartzee Snap, deeper analytics, and priority order operations.',
   },
   business: {
-    monthly: 8290,
-    yearly: 82900,
-    activeCount: 9,
+    monthly: 2999,
+    yearly: 29990,
+    activeCount: 7,
     description:
-      'Enterprise-grade controls with custom workflows, team-wide governance, and dedicated support for large-scale operations.',
+      'Full-scale commerce infrastructure with custom domains, dedicated integrations, multi-channel management, and advanced features.',
   },
 };
 
 const includedItems: string[] = [
-  'Delaware franchise tax',
-  'State income tax',
-  'Foreign founders',
-  'Foreign subsidiary',
-  'R&D tax credits',
-  'Sales tax nexus',
-  'Employment tax nexus',
-  'Property tax nexus',
-  'Income tax nexus',
+  'Online storefront',
+  'Product management',
+  'Order management',
+  'Payment gateway integrations',
+  'Mobile-responsive storefront',
+  'Business analytics',
+  'Customization options',
 ];
 
 const Pricing = () => {
@@ -155,17 +153,16 @@ const Pricing = () => {
           <div className="space-y-8">
             <div className="space-y-5 text-center">
               <RevealAnimation delay={0.1}>
-                <BadgePrimary>Pricing</BadgePrimary>
+                <BadgePrimary>Transparent pricing</BadgePrimary>
               </RevealAnimation>
 
               <div className="space-y-3">
                 <TextReveal delay={0.2}>
-                  <h2>Simple pricing that scales with you</h2>
+                  <h2>Simple pricing that grows with you</h2>
                 </TextReveal>
                 <TextReveal delay={0.3}>
                   <p className="text-background-14/60 mx-auto max-w-[600px]">
-                    Upgrade anytime as your needs evolve, and stay focused on what matters most
-                    building and expanding your product with confidence.
+                    Whether you&apos;re launching your first store or growing an established brand, there&apos;s a Caartzee plan for your business. Starting at ₹499/month.
                   </p>
                 </TextReveal>
               </div>
@@ -283,7 +280,7 @@ const Pricing = () => {
                     <div className="flex items-center justify-between">
                       <h3 className="text-heading-6">Subscription</h3>
                       <h3 className="text-heading-4 font-medium">
-                        $
+                        ₹
                         <NumberFlow
                           value={price}
                           format={{
@@ -319,18 +316,23 @@ const Pricing = () => {
                     </span>
                   </div>
 
-                  <Link href="/contact">
+                  <Link href="/pricing">
                     <ButtonPrimary
                       className="w-full"
                       textClassName="text-center flex-1 px-0! pr-8!"
                     >
-                      Get started
+                      Explore Pricing
                     </ButtonPrimary>
                   </Link>
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="text-heading-6">What&apos;s included:</h4>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-heading-6">What&apos;s included:</h4>
+                    <span className="text-xs text-background-14/50 italic">
+                      Feature availability varies by subscription plan.
+                    </span>
+                  </div>
                   <ul className="space-y-5">
                     {includedItems.map((item, index) => {
                       const isActive = index < currentPlan.activeCount;

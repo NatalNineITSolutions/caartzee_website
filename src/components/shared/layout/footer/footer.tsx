@@ -115,8 +115,7 @@ const Footer = () => {
                   </figure>
                 </Link>
                 <p className="text-background-14/60 text-tagline-1 mt-4 mb-7 font-normal">
-                  Caartzee helps brands automate operations, connect their commerce channels, and
-                  scale faster—without extra complexity.
+                  Empowering businesses to build, sell and grow through intelligent commerce infrastructure.
                 </p>
                 <FooterSocialLinks />
                 <AppStoreButtons />

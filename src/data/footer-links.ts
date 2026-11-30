@@ -10,33 +10,41 @@ export interface FooterLinkColumn {
 
 export const footerNavColumns: FooterLinkColumn[] = [
   {
+    title: 'Products',
+    links: [
+      { label: 'Online Store', href: '/launch-the-store' },
+      { label: 'Storefront Builder', href: '/features' },
+      { label: 'Caartzee Snap', href: '/caartzee-snap' },
+      { label: 'Inventory Management', href: '/inventory' },
+      { label: 'Order Management', href: '/features' },
+      { label: 'Analytics', href: '/analytics' },
+    ],
+  },
+  {
     title: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Career', href: '/career' },
-      { label: 'Why Choose Us', href: '/why-choose-us' },
-      { label: 'Our Manifesto', href: '/our-manifesto' },
       { label: 'Contact Us', href: '/contact-us' },
+      { label: 'Careers', href: '/career' },
+      { label: 'Partner With Us', href: '/why-choose-us' },
     ],
   },
   {
-    title: 'Support',
+    title: 'Resources',
     links: [
-      { label: 'FAQ', href: '/faq' },
+      { label: 'Help Center', href: '/support' },
       { label: 'Documentation', href: '/documentation' },
-      { label: 'Tutorial', href: '/tutorial' },
-      { label: 'Support', href: '/support' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Developer Resources', href: '/tutorial' },
     ],
   },
   {
-    title: 'Legal Policies',
+    title: 'Legal',
     links: [
-      { label: 'Terms & Conditions', href: '/terms-conditions' },
       { label: 'Privacy Policy', href: '/privacy-policy' },
-      { label: 'Refund Policy', href: '/refund-policy' },
+      { label: 'Terms of Service', href: '/terms-conditions' },
       { label: 'Cancellation Policy', href: '/cancellation-policy' },
-      { label: 'GDPR Compliance', href: '/gdpr' },
-      { label: 'Affiliate Policy', href: '/affiliate-policy' },
+      { label: 'Refund Policy', href: '/refund-policy' },
     ],
   },
 ];
