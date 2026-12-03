@@ -14,40 +14,46 @@ import Link from 'next/link';
 
 const faqItems = [
   {
-    value: 'what-does-caartzee-automate',
-    question: 'What does Caartzee automate?',
+    value: 'what-is-caartzee',
+    question: 'What is Caartzee?',
     answer:
-      'Caartzee connects your online stores, marketplaces, and business tools to automate repetitive tasks like syncing inventory, routing orders, abandoned cart recovery, and customer engagement.',
+      'Caartzee is an all-in-one e-commerce platform that helps businesses create online stores, manage products, accept payments and sell online.',
   },
   {
-    value: 'which-apps-can-i-connect',
-    question: 'Which apps can I connect?',
+    value: 'coding-knowledge',
+    question: 'Do I need coding knowledge?',
     answer:
-      'Connect Amazon, Shopify, Flipkart, WhatsApp, DHL, payment gateways, and CRM platforms. Mix multiple integrations in one ecosystem to keep data perfectly in sync.',
+      'No. Caartzee is designed to help you create and manage your online store without coding knowledge.',
   },
   {
-    value: 'multi-step-workflows',
-    question: 'Can I build multi-step workflows?',
+    value: 'connect-own-domain',
+    question: 'Can I connect my own domain?',
     answer:
-      'Yes. Create triggers, smart conditions, automated customer messages, inventory alerts, and multi-channel fulfillment rules with zero complexity.',
+      'Yes. You can connect your own custom domain to establish a professional online presence.',
   },
   {
-    value: 'is-my-data-secure',
-    question: 'Is my data secure?',
+    value: 'payment-gateways-supported',
+    question: 'Which payment gateways does Caartzee support?',
     answer:
-      'We use enterprise-grade encryption in transit and at rest, role-based access controls, and strict compliance standards to ensure your commerce data stays safe.',
+      'Caartzee supports integrations with Razorpay, PayPal and Instamojo, subject to merchant eligibility and provider requirements.',
   },
   {
-    value: 'coding-skills-required',
-    question: 'Do I need coding skills to use Caartzee?',
+    value: 'sell-through-whatsapp',
+    question: 'Can I sell through WhatsApp?',
     answer:
-      'No. Start with visual flow builders, ready-made templates, and intuitive settings. You can launch your store and automate workflows without writing a single line of code.',
+      'Yes. With Caartzee Snap, businesses can connect WhatsApp Business, automate customer conversations and enable WhatsApp commerce experiences.',
   },
   {
-    value: 'monitor-runs-and-troubleshoot',
-    question: 'How do I track sales and manage operations?',
+    value: 'suitable-for-small-businesses',
+    question: 'Is Caartzee suitable for small businesses?',
     answer:
-      'Every transaction and automation has real-time tracking, live sales dashboards, and error monitoring so you always have full visibility into your business growth.',
+      'Absolutely. Caartzee is designed for entrepreneurs, small businesses, retailers and growing brands.',
+  },
+  {
+    value: 'customize-online-store',
+    question: 'Can I customize my online store?',
+    answer:
+      'Yes. You can customize your storefront using available themes, layouts and design settings.',
   },
 ];
 

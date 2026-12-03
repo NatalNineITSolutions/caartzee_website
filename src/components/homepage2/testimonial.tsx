@@ -21,14 +21,36 @@ import {
   SplitSlide,
 } from '@/components/animation/split-slide';
 import { ArrowDotLeftIcon, ArrowDotRightIcon, StarIcon } from '@/components/shared/icon';
+import { BadgePrimary } from '@/components/shared/ui/badge';
+import { ButtonWhite } from '@/components/shared/ui/button';
 import AvatarItem from '@/components/shared/ui/avatar-reveal/avatar-item';
 import AvatarReveal from '@/components/shared/ui/avatar-reveal/avatar-reveal';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const Testimonial = () => {
   return (
     <section className="pt-20 md:pt-25 lg:pt-39">
       <div className="main-container">
+        <div className="mb-10 text-center space-y-4">
+          <RevealAnimation delay={0.1}>
+            <BadgePrimary>Built for entrepreneurs</BadgePrimary>
+          </RevealAnimation>
+          <RevealAnimation delay={0.2}>
+            <h2 className="mx-auto max-w-[700px]">Behind every store is a story.</h2>
+          </RevealAnimation>
+          <RevealAnimation delay={0.3}>
+            <p className="text-background-14/60 mx-auto max-w-[600px]">
+              From independent entrepreneurs to growing retail brands, Caartzee helps businesses build their digital presence and take control of their commerce journey. Your ambition deserves a platform that grows with you.
+            </p>
+          </RevealAnimation>
+          <RevealAnimation delay={0.35} className="pt-2">
+            <Link href="/about">
+              <ButtonWhite className="mx-auto w-[80%]! md:w-fit!">Discover Merchant Stories</ButtonWhite>
+            </Link>
+          </RevealAnimation>
+        </div>
+
         <div className="grid grid-cols-12 items-start justify-center gap-x-5 gap-y-5 lg:gap-y-0 xl:gap-x-14">
           <div className="col-span-12 lg:col-span-4">
             <div className="flex h-[300px] flex-col items-center justify-between lg:h-[355px]">

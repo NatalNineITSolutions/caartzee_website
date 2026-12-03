@@ -6,7 +6,7 @@ export const FooterLinkGroups = () => {
   return (
     <div className="col-span-12 grid grid-cols-12 gap-x-0 gap-y-8 xl:col-span-8">
       {footerNavColumns.map((column, columnIndex) => (
-        <div key={column.title} className="col-span-12 md:col-span-4">
+        <div key={column.title} className="col-span-12 sm:col-span-6 md:col-span-3">
           <RevealAnimation delay={0.2 + columnIndex * 0.1}>
             <div className="space-y-8">
               <p className="sm:text-heading-6 text-tagline-1 text-secondary font-normal">

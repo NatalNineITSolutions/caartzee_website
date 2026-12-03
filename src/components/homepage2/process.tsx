@@ -1,11 +1,11 @@
-import processCardOneImg from '@/public/images/caartzee-ui/dashboard-main.png';
+import processCardOneImg from '@/public/images/caartzee-ui/unified-commerce-hub.png';
 import processCardOneOverlay from '@/public/images/ns-img-12.svg';
 import processCardTwoOverlay from '@/public/images/ns-img-13.png';
 import processCardThreeOverlay from '@/public/images/ns-img-14.svg';
 import processCardFourOverlay from '@/public/images/ns-img-15.svg';
 import processCardFourImg from '@/public/images/caartzee-ui/users-management.png';
-import processCardThreeImg from '@/public/images/caartzee-ui/sales-reports.png';
-import processCardTwoImg from '@/public/images/caartzee-ui/orders-management.png';
+import processCardThreeImg from '@/public/images/caartzee-ui/payment-settings-dashboard.png';
+import processCardTwoImg from '@/public/images/caartzee-ui/themes-dashboard-preview.png';
 import {
   CardRevealWithProcess,
   CardsWrapper,
@@ -26,8 +26,8 @@ import Link from 'next/link';
 type ProcessCardData = {
   image: StaticImageData | string;
   imageAlt: string;
-  overlay: StaticImageData | string;
-  overlayAlt: string;
+  overlay?: StaticImageData | string | null;
+  overlayAlt?: string;
   title: string;
   description: string;
   details: { title: string; description: string }[];
@@ -39,36 +39,36 @@ const processCards: ProcessCardData[] = [
     imageAlt: 'process-card-1',
     overlay: processCardOneOverlay,
     overlayAlt: 'process-card-1-img',
-    title: 'Connect apps',
+    title: 'Create your account',
     description:
-      'Link your favorite tools in seconds and start building workflows without any setup complexity.',
+      'Sign up and set up your business profile in a few simple steps.',
     details: [
       {
-        title: 'One-Click Integrations',
-        description: 'Connect popular apps instantly - no technical setup required.',
+        title: 'Quick Onboarding',
+        description: 'Get started instantly with essential business profile details.',
       },
       {
-        title: 'Secure Connections',
-        description: 'Your data stays protected with enterprise-grade security.',
+        title: 'Central Control',
+        description: 'Secure, unified access to all your commerce capabilities.',
       },
     ],
   },
   {
     image: processCardTwoImg,
     imageAlt: 'process-card-2',
-    overlay: processCardTwoOverlay,
+    overlay: null,
     overlayAlt: 'process-card-2-img',
-    title: 'Build flows',
+    title: 'Design your storefront',
     description:
-      'Combine your connected apps into clear, repeatable automation in a few simple steps.',
+      'Choose a theme and customize your store to match your unique brand identity.',
     details: [
       {
-        title: 'Drag And Drop Builder',
-        description: 'Arrange triggers and actions visually with zero coding effort.',
+        title: 'Modern Themes',
+        description: 'High-converting responsive layouts tailored for every industry.',
       },
       {
-        title: 'Reusable Templates',
-        description: 'Start from prebuilt flows and customize them in minutes.',
+        title: 'No-Code Customizer',
+        description: 'Customize colors, typography, banners and sections with ease.',
       },
     ],
   },
@@ -77,17 +77,17 @@ const processCards: ProcessCardData[] = [
     imageAlt: 'process-card-3',
     overlay: processCardThreeOverlay,
     overlayAlt: 'process-card-3-img',
-    title: 'Test and optimize',
+    title: 'Connect your business',
     description:
-      'Validate every step, monitor results, and improve your workflow performance over time.',
+      'Add products, configure payments and set up your shipping preferences seamlessly.',
     details: [
       {
-        title: 'Live Status Tracking',
-        description: 'See exactly how each run performs and catch issues instantly.',
+        title: 'Payment Gateways',
+        description: 'Enable Razorpay, PayPal, Instamojo and instant checkout methods.',
       },
       {
-        title: 'Smart Insights',
-        description: 'Use actionable analytics to refine every stage of your flow.',
+        title: 'Catalogue & Logistics',
+        description: 'Manage pricing, variants, inventory and delivery rules.',
       },
     ],
   },
@@ -96,17 +96,17 @@ const processCards: ProcessCardData[] = [
     imageAlt: 'process-card-4',
     overlay: processCardFourOverlay,
     overlayAlt: 'process-card-4-img',
-    title: 'Scale with confidence',
+    title: 'Launch and start selling',
     description:
-      'Launch automation across your team while keeping speed, reliability, and security under control.',
+      'Publish your store, reach customers and grow your business with confidence.',
     details: [
       {
-        title: 'Team Collaboration',
-        description: 'Share workflows and permissions with clear ownership.',
+        title: 'Multi-Channel Reach',
+        description: 'Sell via web storefront and WhatsApp commerce using Caartzee Snap.',
       },
       {
-        title: 'Enterprise Ready',
-        description: 'Keep every process compliant and secure as you grow.',
+        title: 'Scalable Growth',
+        description: 'Automate order processing and customer updates effortlessly.',
       },
     ],
   },
@@ -120,22 +120,21 @@ const Process = () => {
           <div className="flex w-auto flex-col items-center justify-center gap-x-18 md:mx-auto md:w-[500px] lg:w-auto lg:flex-row">
             <div className="space-y-5 text-center lg:w-1/2 lg:text-left">
               <RevealAnimation delay={0.1}>
-                <BadgePrimary>Process</BadgePrimary>
+                <BadgePrimary>Getting started is simple</BadgePrimary>
               </RevealAnimation>
               <TextReveal delay={0.2}>
-                <h2>From setup to scale — in 4 simple steps</h2>
+                <h2>From idea to online store — in 4 simple steps</h2>
               </TextReveal>
             </div>
             <div className="space-y-8 text-center lg:w-1/2 lg:text-left">
               <TextReveal delay={0.3}>
                 <p>
-                  Follow a guided, step-by-step flow that keeps everything clear and organized from
-                  the beginning.
+                  Start your commerce journey without complicated setups or technical barriers.
                 </p>
               </TextReveal>
               <RevealAnimation delay={0.4} className="inline-block w-full md:w-auto">
-                <Link href="/process">
-                  <ButtonWhite className="mx-auto w-[80%]! md:w-fit!">View all process</ButtonWhite>
+                <Link href="https://app.caartzee.com/signup" target="_blank" rel="noopener noreferrer">
+                  <ButtonWhite className="mx-auto w-[80%]! md:w-fit!">Launch Your Store</ButtonWhite>
                 </Link>
               </RevealAnimation>
             </div>

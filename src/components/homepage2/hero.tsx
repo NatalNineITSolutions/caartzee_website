@@ -3,6 +3,7 @@
 import bottomGradient from '@/public/images/bottom-gradient.svg';
 import RevealAnimation from '@/components/animation/reveal-animation';
 import { TextReveal } from '@/components/animation/text-reveal';
+import { BadgePrimary } from '@/components/shared/ui/badge';
 import { ButtonPrimary, ButtonSecondary } from '@/components/shared/ui/button';
 import { AuthModal } from '@/components/shared/ui/modal';
 import { useSlightlyMoveOnMouseMove } from '@/hooks/use-slightly-move-on-mouse-move';
@@ -37,49 +38,57 @@ const Hero = () => {
         <div className="space-y-9 text-center md:space-y-18">
           <div className="space-y-8 md:space-y-[70px]">
             <div className="space-y-6">
+              <RevealAnimation delay={0.2} instant>
+                <div className="flex justify-center">
+                  <BadgePrimary>The future of commerce starts here</BadgePrimary>
+                </div>
+              </RevealAnimation>
+
               <div className="space-y-4">
                 <TextReveal delay={0.3}>
                   <h1 className="mx-auto max-w-[950px]">
-                    Automate your workflows eliminate manual tasks.
+                    Build your brand.<br className="hidden sm:inline" /> Sell everywhere.
                   </h1>
                 </TextReveal>
                 <TextReveal delay={0.4}>
-                  <p className="mx-auto max-w-[500px]">
-                    Connect your tools, design smart workflows, and automate repetitive work — so
-                    your business runs on autopilot.
+                  <p className="mx-auto max-w-[650px] text-background-14/80">
+                    Everything you need to launch, manage and grow your online business — all in one powerful commerce platform. Build stunning storefronts, accept payments, manage orders and connect with customers without the technical complexity.
                   </p>
                 </TextReveal>
               </div>
             </div>
 
             <RevealAnimation delay={0.3} instant>
-              <div className="flex flex-col items-center justify-center gap-y-3 md:flex-row md:gap-x-5">
-                <Link
-                  href="https://app.caartzee.com/signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-[70%] md:w-auto"
-                >
-                  <ButtonPrimary
-                    className="w-full md:w-auto"
-                    textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
+              <div className="space-y-4">
+                <div className="flex flex-col items-center justify-center gap-y-3 md:flex-row md:gap-x-5">
+                  <Link
+                    href="https://app.caartzee.com/signup"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-[70%] md:w-auto"
                   >
-                    Start free trial
-                  </ButtonPrimary>
-                </Link>
-                <Link
-                  href="https://app.caartzee.com/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-[70%] md:w-auto"
-                >
-                  <ButtonSecondary
-                    className="w-full outline-0! md:w-auto"
-                    textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
+                    <ButtonPrimary
+                      className="w-full md:w-auto"
+                      textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
+                    >
+                      Start Selling Now
+                    </ButtonPrimary>
+                  </Link>
+                  <Link
+                    href="#about-caartzee"
+                    className="w-[70%] md:w-auto"
                   >
-                    Book demo
-                  </ButtonSecondary>
-                </Link>
+                    <ButtonSecondary
+                      className="w-full outline-0! md:w-auto"
+                      textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
+                    >
+                      Explore Caartzee
+                    </ButtonSecondary>
+                  </Link>
+                </div>
+                <p className="text-sm italic text-background-14/60">
+                  No coding required. Built for businesses of every size.
+                </p>
               </div>
             </RevealAnimation>
           </div>

@@ -11,90 +11,81 @@ import Link from 'next/link';
 
 const AboutUs = () => {
   return (
-    <section className="pt-20 md:pt-25 lg:pt-39">
+    <section id="about-caartzee" className="pt-20 md:pt-25 lg:pt-39">
       <div className="main-container">
         <div className="grid grid-cols-12 items-center justify-center gap-y-8 lg:gap-x-8 xl:gap-x-14">
           <RevealAnimation
             delay={0.1}
             direction="left"
             offset={100}
-            className="col-span-12 lg:col-span-3"
+            className="col-span-12 lg:col-span-5"
           >
-            <figure className="h-[520px] w-full overflow-hidden rounded-[20px]">
-              <Image src={aboutImgPrimary} alt="about-us-img" className="size-full object-cover" />
+            <figure className="h-[420px] w-full overflow-hidden rounded-[20px] shadow-lg border border-black/5 bg-white lg:h-[500px]">
+              <Image src={aboutImgPrimary} alt="about-us-img" className="size-full object-contain p-2" />
             </figure>
           </RevealAnimation>
 
-          <div className="col-span-12 lg:col-span-9">
-            <div className="flex w-full flex-col gap-y-8 xl:gap-y-14">
+          <div className="col-span-12 lg:col-span-7">
+            <div className="flex w-full flex-col gap-y-8 xl:gap-y-10">
               <RevealAnimation delay={0.2}>
-                <div className="flex flex-col items-center justify-center gap-y-8 md:gap-x-8 lg:flex-row xl:gap-x-14">
-                  <div className="w-full space-y-5 lg:w-1/2">
-                    <BadgePrimary>About Us</BadgePrimary>
+                <div className="flex flex-col gap-y-6">
+                  <div className="w-full space-y-4">
+                    <BadgePrimary>Built for ambitious businesses</BadgePrimary>
                     <TextReveal delay={0.3}>
-                      <h2>The team behind smarter automation</h2>
+                      <h2>Your business. Your brand. Your possibilities.</h2>
                     </TextReveal>
                   </div>
 
-                  <div className="w-full space-y-8 lg:w-1/2 lg:space-y-14">
+                  <div className="w-full space-y-5">
                     <TextReveal delay={0.4}>
-                      <p>
-                        We created this platform to solve one simple problem — too much time is
-                        wasted on repetitive work.
+                      <p className="text-base leading-relaxed text-background-14/80">
+                        We&apos;re building the commerce infrastructure that empowers entrepreneurs and businesses to turn their ideas into successful online brands.
                       </p>
                     </TextReveal>
-
-                    <Link href="/about">
-                      <ButtonWhite
-                        className="mx-auto w-[80%]! md:mx-0 md:w-fit!"
-                        textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
-                      >
-                        Learn more
-                      </ButtonWhite>
-                    </Link>
+                    <TextReveal delay={0.45}>
+                      <p className="text-base leading-relaxed text-background-14/80">
+                        From your first product to your next thousand orders, Caartzee gives you the tools to grow with confidence.
+                      </p>
+                    </TextReveal>
                   </div>
                 </div>
               </RevealAnimation>
 
               <RevealAnimation delay={0.3}>
-                <div className="flex flex-col items-end justify-end gap-y-5 md:flex-row md:gap-x-8 xl:gap-x-14">
-                  <div className="w-full space-y-8 md:w-1/2">
-                    <div className="flex items-center justify-start gap-x-8">
-                      <div className="space-y-1">
-                        <h3 className="text-heading-5">
-                          <CounterNumberOnScroll value={90} />
-                          <span>%</span>
-                        </h3>
-                        <p className="text-background-14/60">Client Satisfaction</p>
-                      </div>
-                      <div className="space-y-1">
-                        <h3 className="text-heading-5">
-                          <CounterNumberOnScroll value={10} />
-                          <span>M+</span>
-                        </h3>
-                        <p className="text-background-14/60">automated workflows</p>
-                      </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  {[
+                    'All-in-one commerce platform',
+                    'No-code storefront builder',
+                    'Seamless payment integrations',
+                    'Centralized business management',
+                  ].map((highlight) => (
+                    <div
+                      key={highlight}
+                      className="flex items-center gap-2.5 rounded-xl border border-secondary/10 bg-white/70 px-4 py-3 shadow-xs backdrop-blur-sm"
+                    >
+                      <span className="flex size-2 rounded-full bg-primary-500" />
+                      <span className="text-sm font-medium text-secondary">{highlight}</span>
                     </div>
+                  ))}
+                </div>
+              </RevealAnimation>
 
-                    <div className="space-y-1">
-                      <h3 className="text-heading-5 flex items-center gap-x-2">
-                        <CounterNumberOnScroll
-                          value={4.9}
-                          format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
-                        />
-                        <span className="size-5">
-                          <StarIcon className="fill-primary-500 size-4" />
-                        </span>
-                      </h3>
-                      <p className="text-background-14/60">user rating</p>
-                    </div>
-                  </div>
+              <RevealAnimation delay={0.4}>
+                <div className="flex flex-col sm:flex-row items-center gap-5 pt-2">
+                  <Link href="/about" className="w-full sm:w-auto">
+                    <ButtonWhite
+                      className="w-full! sm:w-fit!"
+                      textClassName="text-center text-nowrap max-sm:flex-1 max-sm:pr-8!"
+                    >
+                      Discover Caartzee
+                    </ButtonWhite>
+                  </Link>
 
-                  <figure className="h-[290px] w-full overflow-hidden rounded-[20px] md:w-1/2">
+                  <figure className="h-[220px] w-full overflow-hidden rounded-[20px] shadow-md border border-black/5 bg-white sm:w-1/2">
                     <Image
                       src={aboutImgSecondary}
                       alt="about-us-img"
-                      className="size-full object-cover"
+                      className="size-full object-contain p-2"
                     />
                   </figure>
                 </div>

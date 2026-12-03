@@ -16,8 +16,8 @@ type ProcessImgProps = {
   index: number;
   image: StaticImageData | string;
   imageAlt: string;
-  overlay: StaticImageData | string;
-  overlayAlt: string;
+  overlay?: StaticImageData | string | null;
+  overlayAlt?: string;
 } & ComponentPropsWithoutRef<'figure'>;
 
 const ProcessImg = ({
@@ -25,7 +25,7 @@ const ProcessImg = ({
   image,
   imageAlt,
   overlay,
-  overlayAlt,
+  overlayAlt = 'overlay',
   className,
   ...props
 }: ProcessImgProps) => {
@@ -55,16 +55,26 @@ const ProcessImg = ({
   return (
     <figure
       ref={imageRef}
-      className={cn('relative h-fit w-full overflow-hidden rounded-2xl md:h-[464px]', className)}
+      className={cn(
+        'relative flex items-center justify-center h-fit w-full overflow-hidden rounded-2xl bg-neutral-50/50 md:h-[464px]',
+        className,
+      )}
       {...props}
     >
-      <Image src={image} alt={imageAlt} className="size-full rounded-2xl object-cover" />
-      <figure
-        className="absolute bottom-7 left-1/2 z-20 w-[calc(100%-48px)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white/15 backdrop-blur-[20px]"
-        style={overlayFigureStyle}
-      >
-        <Image src={overlay} alt={overlayAlt} />
-      </figure>
+      <Image
+        src={image}
+        alt={imageAlt}
+        className="size-full rounded-2xl object-contain"
+        priority={index === 0}
+      />
+      {overlay && (
+        <figure
+          className="absolute bottom-5 left-1/2 z-20 w-[calc(100%-48px)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white/20 backdrop-blur-[20px]"
+          style={overlayFigureStyle}
+        >
+          <Image src={overlay} alt={overlayAlt} className="w-full h-auto" />
+        </figure>
+      )}
     </figure>
   );
 };
