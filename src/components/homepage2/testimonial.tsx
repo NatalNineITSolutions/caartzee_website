@@ -7,7 +7,7 @@ import slideImg6 from '@/public/images/caartzee-ui/users-management.png';
 import slideImg7 from '@/public/images/caartzee-ui/mobile-app-featured.png';
 import slideImg8 from '@/public/images/caartzee-ui/form-builder.png';
 import avatar1 from '@/public/images/ns-avatar-1.png';
-import avatar2 from '@/public/images/flowbuilder2.png';
+import avatar2 from '@/public/images/ns-avatar-2.png';
 import avatar3 from '@/public/images/ns-avatar-3.png';
 import CounterNumberOnScroll from '@/components/animation/counter-number-on-scroll';
 import RevealAnimation from '@/components/animation/reveal-animation';

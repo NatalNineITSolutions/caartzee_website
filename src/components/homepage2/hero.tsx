@@ -23,9 +23,9 @@ const Hero = () => {
   ]);
 
   return (
-    <section ref={rootRef} className="relative isolate overflow-hidden pt-[190px]">
+    <section ref={rootRef} className="relative isolate w-full overflow-hidden pt-[190px]">
       <video
-        className="2k:h-[104%] absolute inset-0 z-0 size-full object-cover"
+        className="2k:h-[104%] absolute inset-0 z-0 size-full scale-[1.18] object-cover"
         autoPlay
         muted
         loop

@@ -1,6 +1,5 @@
 'use client';
 
-import clutchImg from '@/public/images/ns-img-25.png';
 import RevealAnimation from '@/components/animation/reveal-animation';
 import { TextReveal } from '@/components/animation/text-reveal';
 import { ArrowRightIcon, CheckIcon, GradientCircleIcon } from '@/components/shared/icon';
@@ -245,9 +244,6 @@ const Pricing = () => {
                 </div>
               </div>
 
-              <figure className="mx-auto flex h-11 w-full max-w-[168px] items-center justify-center">
-                <Image src={clutchImg} alt="clutch-img" />
-              </figure>
             </RevealAnimation>
 
             <RevealAnimation
