@@ -24,7 +24,7 @@ import ResourcesMenu from './ResourcesMenu';
 
 const Navbar = () => {
   const pathname = usePathname();
-  const isHomepage2 = pathname?.startsWith('/homepage2');
+  const isHomepage2 = pathname === '/' || pathname?.startsWith('/homepage2');
   const { isScrolled } = useNavbarScroll(150);
 
   const [menuDropdownId, setMenuDropdownId] = useState<string | null>(null);

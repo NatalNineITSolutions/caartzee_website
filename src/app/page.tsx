@@ -1,3 +1,44 @@
+import { Metadata } from 'next';
+import AboutUs from '@/components/homepage2/about-us';
+import Benefits from '@/components/homepage2/benefits';
+import CoreFeatures from '@/components/homepage2/core-features';
+import FAQ from '@/components/homepage2/faq';
+import Features from '@/components/homepage2/features';
+import Hero from '@/components/homepage2/hero';
+import Integration from '@/components/homepage2/integration';
+import Pricing from '@/components/homepage2/pricing';
+import Process from '@/components/homepage2/process';
+import Testimonial from '@/components/homepage2/testimonial';
+import CTA from '@/components/shared/cta-nexsas';
+import { defaultMetadata } from '@/utils/generateMetaData';
+
+export const metadata: Metadata = {
+  ...defaultMetadata,
+  title: 'Caartzee',
+};
+
+const Page = () => {
+  return (
+    <>
+      <Hero />
+      <AboutUs />
+      <Features />
+      <Process />
+      <CoreFeatures />
+      <Benefits />
+      <Pricing />
+      <Integration />
+      <Testimonial />
+      <FAQ />
+      <CTA />
+    </>
+  );
+};
+
+export default Page;
+
+/*
+--- Previous Home Page (commented out) ---
 import About from '@/components/home/About';
 import Features from '@/components/home/Features';
 import Hero from '@/components/home/Hero';
@@ -42,9 +83,8 @@ const page = () => {
         <Pricing />
         <VaultShieldHero />
         <Integration />
-        {/* <BlogShowcase /> */}
         <Reviews />
-        <CTA 
+        <CTA
           ctaHeading="Ready to scale your commerce empire?"
           description="Join thousands of thriving brands using the Caartzee ecosystem to automate sales, branding, and operations. Start your journey today."
           ctaBtnText="Get Started for Free"
@@ -56,3 +96,4 @@ const page = () => {
   );
 };
 export default page;
+*/
