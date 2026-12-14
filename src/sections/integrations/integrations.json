@@ -1,0 +1,137 @@
+[
+  {
+    "reverse": false,
+    "items": [
+      {
+        "name": "Razorpay",
+        "href": "/integration",
+        "src": "/images/landing/integrations/razorpay.webp"
+      },
+      {
+        "name": "Cashfree",
+        "href": "/integration",
+        "src": "/images/landing/integrations/cashfree.png"
+      },
+      {
+        "name": "Stripe",
+        "href": "/integration",
+        "src": "/images/landing/integrations/stripe.webp"
+      },
+      {
+        "name": "Shiprocket",
+        "href": "/integration",
+        "src": "/images/landing/integrations/shiprocket.png"
+      },
+      {
+        "name": "WhatsApp",
+        "href": "/integration",
+        "src": "/images/landing/integrations/whatsapp.png"
+      },
+      {
+        "name": "Tidio",
+        "href": "/integration",
+        "src": "/images/landing/integrations/tidio.png"
+      },
+      {
+        "name": "Google Analytics",
+        "href": "/integration",
+        "src": "/images/landing/integrations/google-analytics.png"
+      },
+      {
+        "name": "Firebase",
+        "href": "/integration",
+        "src": "/images/landing/integrations/firebase.png"
+      }
+    ]
+  },
+  {
+    "reverse": true,
+    "items": [
+      {
+        "name": "Claude AI",
+        "href": "/integration",
+        "src": "/images/landing/integrations/claude.webp"
+      },
+      {
+        "name": "Antigravity AI",
+        "href": "/integration",
+        "src": "/images/landing/integrations/antigravity.jpg"
+      },
+      {
+        "name": "WhatsApp Business",
+        "href": "/integration",
+        "src": "/images/landing/integrations/whatsapp.png"
+      },
+      {
+        "name": "Shiprocket Delivery",
+        "href": "/integration",
+        "src": "/images/landing/integrations/shiprocket.png"
+      },
+      {
+        "name": "Razorpay UPI",
+        "href": "/integration",
+        "src": "/images/landing/integrations/razorpay.webp"
+      },
+      {
+        "name": "Slack",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/slack.svg"
+      },
+      {
+        "name": "ChatGPT",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/chatgpt.svg"
+      },
+      {
+        "name": "Google Workspace",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/google.svg"
+      }
+    ]
+  },
+  {
+    "reverse": false,
+    "items": [
+      {
+        "name": "Cashfree Payments",
+        "href": "/integration",
+        "src": "/images/landing/integrations/cashfree.png"
+      },
+      {
+        "name": "Stripe Billing",
+        "href": "/integration",
+        "src": "/images/landing/integrations/stripe.webp"
+      },
+      {
+        "name": "Tidio Live Chat",
+        "href": "/integration",
+        "src": "/images/landing/integrations/tidio.png"
+      },
+      {
+        "name": "Google Analytics 4",
+        "href": "/integration",
+        "src": "/images/landing/integrations/google-analytics.png"
+      },
+      {
+        "name": "Firebase Auth",
+        "href": "/integration",
+        "src": "/images/landing/integrations/firebase.png"
+      },
+      {
+        "name": "Zapier",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/zapier.svg"
+      },
+      {
+        "name": "HubSpot",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/hubspot.svg"
+      },
+      {
+        "name": "GitHub",
+        "href": "/integration",
+        "src": "https://assets.21st.dev/42nd/studio/66f3fe9f2c9f1fc03e6b29bd8127d0672da181accc0229b445ac192ecc2cc4d7/assets/github.svg"
+      }
+    ]
+  }
+]
