@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const ZEEDONE_BASE_URL = (process.env.ZEEDONE_BASE_URL || 'https://app.zeedone.com').replace(/\/+$/, '');
+const ZEEDONE_URL = (process.env.ZEEDONE_URL || process.env.ZEEDONE_BASE_URL || 'https://app.zeedone.com').replace(
+  /\/+$/,
+  ''
+);
 const ZEEDONE_API_KEY = process.env.ZEEDONE_API_KEY || '444|4beo44AHtWZ2UfUNQc8IFrjpeLLDiBvKP2STLZGw';
 
 export async function POST(request: NextRequest) {
@@ -14,7 +17,8 @@ export async function POST(request: NextRequest) {
     const category = String(body.category || '').trim();
     const currentChannel = String(body.currentChannel || '').trim();
     const callTime = String(body.callTime || '').trim();
-    const identifier = String(body.identifier || 'website:landing_page').trim();
+    const identifier = 'website:landing_page';
+    const source = 'Caartzee Landing';
 
     if (!name && !mobile && !email) {
       return NextResponse.json(
@@ -48,37 +52,40 @@ export async function POST(request: NextRequest) {
       name: leadName,
       ...(mobile ? { mobile } : {}),
       ...(email ? { email } : {}),
+      ...(category ? { category } : {}),
+      ...(currentChannel ? { currentChannel } : {}),
+      ...(callTime ? { callTime } : {}),
+      source,
+      identifier,
       state: 'Tamil Nadu',
       country: 'India',
       category_id: 19, // Caartzee
-      source_id: 35, // Direct
-      identifier,
       message: summaryParts.join(' | '),
       ...customFields,
       ...(Object.keys(customFields).length > 0 ? { custom_fields_data: customFields } : {}),
     };
 
-    const res = await fetch(`${ZEEDONE_BASE_URL}/api/v1/integration/lead`, {
+    const res = await fetch(`${ZEEDONE_URL}/api/v1/integration/lead`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        Authorization: `Bearer ${ZEEDONE_API_KEY}`,
         'X-API-Key': ZEEDONE_API_KEY,
       },
       body: JSON.stringify(payload),
     });
 
     const data = await res.json().catch(() => ({}));
+    const createdId = data?.data?.id ?? data?.id;
 
-    if (!res.ok) {
+    if (!res.ok || !createdId) {
       return NextResponse.json(
         {
           success: false,
           message: data?.message || 'Could not submit your request right now. Please try again.',
           errors: data?.errors || null,
         },
-        { status: res.status }
+        { status: res.ok ? 502 : res.status }
       );
     }
 
