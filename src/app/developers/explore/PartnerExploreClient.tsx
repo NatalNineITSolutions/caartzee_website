@@ -310,15 +310,16 @@ export default function PartnerExploreClient() {
 
           {/* 2-Column Hairline Border Container matching /developers aesthetic */}
           <div
+            className="dev-calc-split"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               border: '1px solid #23262e',
               background: '#0a0c10',
             }}
           >
             {/* Left Controls */}
-            <div style={{ padding: 32, borderRight: '1px solid #23262e', display: 'flex', flexDirection: 'column', gap: 28 }}>
+            <div className="dev-calc-left" style={{ padding: 32, borderRight: '1px solid #23262e', display: 'flex', flexDirection: 'column', gap: 28 }}>
               {/* Billing Cycle */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <span style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8', fontWeight: 600 }}>
@@ -353,7 +354,7 @@ export default function PartnerExploreClient() {
                 <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8', fontWeight: 600, marginBottom: 12 }}>
                   2. Select Real Caartzee Plan
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+                <div className="dev-plan-cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
                   {REAL_PLANS.map((p) => {
                     const active = p.id === planId;
                     const displayPrice = billingCycle === 'yearly' ? `${formatInr(p.yearlyInr)}/yr` : `${formatInr(p.monthlyInr)}/mo`;
@@ -473,6 +474,7 @@ export default function PartnerExploreClient() {
 
             {/* Right Live Earnings Readout */}
             <div
+              className="dev-calc-right"
               style={{
                 padding: 32,
                 background: 'radial-gradient(circle at top right, rgba(78, 112, 255, 0.14), transparent 60%), #0d1018',
@@ -584,7 +586,7 @@ export default function PartnerExploreClient() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               borderTop: '1px solid #23262e',
               borderLeft: '1px solid #23262e',
             }}

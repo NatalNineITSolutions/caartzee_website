@@ -409,12 +409,13 @@ export default function DocsHubClient() {
 
               {/* Active Chapter Article */}
               <article
-                className="lg:col-span-9"
+                className="lg:col-span-9 dev-responsive-pad"
                 style={{
                   border: '1px solid #23262e',
                   background: '#0d1017',
                   borderRadius: 6,
                   padding: '32px 36px',
+                  minWidth: 0,
                 }}
               >
                 <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#4af0b5', letterSpacing: '0.08em', marginBottom: 8 }}>

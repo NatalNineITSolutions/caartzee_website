@@ -209,7 +209,7 @@ export default function SecurityArchitectureClient() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
               border: '1px solid #23262e',
               background: '#0a0c10',
             }}
@@ -217,6 +217,7 @@ export default function SecurityArchitectureClient() {
             {ARCHITECTURE_LAYERS.map((layer, idx) => (
               <div
                 key={layer.step}
+                className="dev-sec-layer"
                 style={{
                   padding: 28,
                   borderRight: idx < ARCHITECTURE_LAYERS.length - 1 ? '1px solid #23262e' : 'none',
@@ -278,7 +279,7 @@ export default function SecurityArchitectureClient() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
               borderTop: '1px solid #23262e',
               borderLeft: '1px solid #23262e',
             }}

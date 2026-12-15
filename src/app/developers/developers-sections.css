@@ -131,6 +131,126 @@
   text-decoration: underline;
 }
 
+/* Mobile responsiveness across /developers, /developers/docs, /developers/explore, /developers/security & /developers/blog */
+.developers-page-shell .header-root .announcement {
+  height: auto;
+  min-height: 26px;
+  max-width: 100%;
+  align-items: stretch;
+}
+
+.developers-page-shell .header-root .announcement > span:last-child {
+  padding: 5px 12px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+}
+
+.developers-page-shell .header-root .new-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.developers-page-shell .candy-doc-prose table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .developers-page-shell .header-root .navbar nav {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .developers-page-shell .header-root .brand img {
+    height: 20px !important;
+    width: auto !important;
+  }
+
+  .developers-page-shell .header-root .brand span {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+  }
+
+  .developers-page-shell .header-root .hero {
+    padding: 88px 16px 48px !important;
+    min-height: auto !important;
+  }
+
+  .developers-page-shell .header-root .hero h1 {
+    font-size: clamp(30px, 9vw, 42px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  .developers-page-shell .header-root .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .developers-page-shell .header-root .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .developers-page-shell .header-root .hero-buttons .button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .developers-page-shell .header-root .announcement {
+    border-radius: 12px !important;
+    font-size: 11.5px !important;
+  }
+
+  .developers-page-shell .header-root .announcement > span:last-child {
+    border-radius: 0 12px 12px 0 !important;
+  }
+
+  .developers-page-shell .ask-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .developers-page-shell .ask-row .providers {
+    flex-wrap: wrap !important;
+    width: 100%;
+  }
+
+  .developers-page-shell .articles {
+    grid-template-columns: 1fr !important;
+  }
+
+  .developers-page-shell .dev-responsive-pad {
+    padding: 20px 16px !important;
+  }
+
+  .developers-page-shell .dev-plan-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .developers-page-shell .dev-calc-split {
+    grid-template-columns: 1fr !important;
+  }
+
+  .developers-page-shell .dev-calc-left {
+    border-right: 0 !important;
+    border-bottom: 1px solid #23262e !important;
+    padding: 20px 16px !important;
+  }
+
+  .developers-page-shell .dev-calc-right {
+    padding: 20px 16px !important;
+  }
+
+  .developers-page-shell .dev-sec-layer {
+    border-right: 0 !important;
+    padding: 20px 16px !important;
+  }
+}
+
 /* Restore browser defaults stripped by Tailwind CSS v4 Preflight inside captured sections */
 :where(
     .header-root,

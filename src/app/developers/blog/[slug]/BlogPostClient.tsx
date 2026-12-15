@@ -251,7 +251,7 @@ export default function BlogPostClient({ post }: { post: DeveloperBlogPost }) {
             <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8fa6ff', marginBottom: 16 }}>
               More from Caartzee Developers
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
               {related.map((rel) => (
                 <Link
                   key={rel.slug}
