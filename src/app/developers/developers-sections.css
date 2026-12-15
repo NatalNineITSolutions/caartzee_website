@@ -1,0 +1,169 @@
+.developers-page-shell {
+  background-color: #0a0c10;
+  color: #f4f5f7;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.developers-page-shell > div {
+  isolation: isolate;
+}
+
+/* Keep the Developers page navbar fixed at the top above all sections */
+.developers-page-shell > .header-root {
+  position: relative;
+  z-index: 60;
+}
+
+.developers-page-shell .header-root .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 12, 16, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.developers-page-shell .header-root .hero {
+  margin-top: 0;
+}
+
+/* Override caartzee_website global light-theme heading/text colors so all text is crisp on #0a0c10 */
+.developers-page-shell h1,
+.developers-page-shell h2,
+.developers-page-shell h3,
+.developers-page-shell h4,
+.developers-page-shell h5,
+.developers-page-shell h6,
+.developers-page-shell .switch-title,
+.developers-page-shell .article-title,
+.developers-page-shell .ask-row .label,
+.developers-page-shell .alternative-heading,
+.developers-page-shell .plan .price,
+.developers-page-shell .summary-row p strong {
+  color: #ffffff;
+}
+
+.developers-page-shell p {
+  color: #b4bccb;
+}
+
+.developers-page-shell .hero-grid h1 span,
+.developers-page-shell .observability .intro h2 span,
+.developers-page-shell .agent-section .intro h2 span,
+.developers-page-shell .pricing-section .intro h2 span,
+.developers-page-shell .faq-layout .intro h2 span {
+  color: #94a3b8;
+}
+
+.developers-page-shell .customers-cta p,
+.developers-page-shell .testimonial blockquote,
+.developers-page-shell .testimonial figcaption,
+.developers-page-shell .faq-item button,
+.developers-page-shell .answer-clip p,
+.developers-page-shell .summary-row p,
+.developers-page-shell .compliance p {
+  color: #e2e8f0;
+}
+
+.developers-page-shell .hero-description p,
+.developers-page-shell .intro-right p,
+.developers-page-shell .description p,
+.developers-page-shell .summary p,
+.developers-page-shell .plan .description,
+.developers-page-shell .faq-layout .intro p,
+.developers-page-shell .alternative-description {
+  color: #a8b0c0;
+}
+
+/* Preserve dark high-contrast ink on the light-colored accent cards (lavender & yellow) */
+.developers-page-shell .testimonials .oracle blockquote,
+.developers-page-shell .testimonials .oracle figcaption,
+.developers-page-shell .testimonials .oracle .person strong,
+.developers-page-shell .testimonials .shaped blockquote,
+.developers-page-shell .testimonials .shaped figcaption,
+.developers-page-shell .testimonials .shaped .person strong {
+  color: #0a0c10;
+}
+
+.developers-page-shell .testimonials .oracle .person span,
+.developers-page-shell .testimonials .shaped .person span {
+  color: #334155;
+}
+
+/* Clean dark styling for Candy Guide prose tables & inline code */
+.developers-page-shell .candy-doc-prose code {
+  background: #16181d;
+  border: 1px solid #23262e;
+  color: #4af0b5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.developers-page-shell .candy-doc-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+  border: 1px solid #23262e;
+}
+
+.developers-page-shell .candy-doc-prose th,
+.developers-page-shell .candy-doc-prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e222b;
+  text-align: left;
+  color: #cbd5e1;
+}
+
+.developers-page-shell .candy-doc-prose th {
+  background: #11141c;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.developers-page-shell .candy-doc-prose a {
+  color: #8fa6ff;
+  text-decoration: underline;
+}
+
+/* Restore browser defaults stripped by Tailwind CSS v4 Preflight inside captured sections */
+:where(
+    .header-root,
+    .one-stop-platform-for-root,
+    .agent-native-observability-root,
+    .troubleshooting-workflow-root,
+    .signoz-cloud-plans-root,
+    .telemetry-stabilization-root,
+    .pricing-that-stays-root,
+    .customer-testimonials-root,
+    .frequently-asked-questions-root,
+    .footer-resources-root,
+    .ask-ai-about-signoz-root
+  )
+  :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+
+:where(
+    .header-root,
+    .one-stop-platform-for-root,
+    .agent-native-observability-root,
+    .troubleshooting-workflow-root,
+    .signoz-cloud-plans-root,
+    .telemetry-stabilization-root,
+    .pricing-that-stays-root,
+    .customer-testimonials-root,
+    .frequently-asked-questions-root,
+    .footer-resources-root,
+    .ask-ai-about-signoz-root
+  )
+  :where(img, svg) {
+  max-width: revert;
+}

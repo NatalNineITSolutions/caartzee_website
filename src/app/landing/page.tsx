@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import CaartzeeLandingClient from '@/components/landing/CaartzeeLandingClient';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  title: 'Caartzee — Take Your Retail Shop Online in Tamil Nadu | Plans from Rs. 499',
-  description:
-    'Caartzee is an all-in-one ecommerce platform for retailers in Tamil Nadu. Book a free 30-minute demo, start from Rs. 499/month, or join the Caartzee Developers Partnership.',
-};
+export const metadata = generateMetadata(
+  'Online Store Builder for Tamil Nadu Retailers | Caartzee',
+  'Create an online store for your shop from ₹499/month. Share it on WhatsApp, accept UPI or cash on delivery, and book a free demo in Tamil or English.',
+  'https://caartzee.com/landing',
+);
 
 export default function LandingPage() {
   return <CaartzeeLandingClient />;

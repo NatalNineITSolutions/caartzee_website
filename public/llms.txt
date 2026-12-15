@@ -1,0 +1,55 @@
+# Caartzee — AI-Native Multi-Tenant E-Commerce Platform & Developer Ecosystem
+
+> Design with AI. Build with Candy. Sell with Caartzee.
+> Website: https://caartzee.com
+> Developers & Partners: https://caartzee.com/developers
+> Documentation (Candy + 99+ V2 APIs + AI MCP): https://caartzee.com/developers/docs
+> Partner & Reseller Calculator: https://caartzee.com/developers/explore
+> Security & Architecture: https://caartzee.com/developers/security
+> Developer Portal: https://app.caartzee.com/developer/register
+> Contact / Partner Support: info@natalnine.com
+
+## What Caartzee Does
+Caartzee is an all-in-one, multi-tenant, AI-native e-commerce platform built for D2C brands, merchants, developers, freelancers, and digital agencies.
+
+## Merchant Platform Features
+- **High-Speed Candy SSR Storefronts & Visual Theme Editor**: Server-side rendered themes, live section editing, global typography & color design tokens (--sf-font-heading, --sf-font-body, --sf-color-primary), custom domains, custom CSS/JS injection.
+- **Catalog & Inventory**: Physical & digital products, variants & attributes, 3-level category hierarchy, bulk product editor, Google Drive product import, badges, reviews, wishlists.
+- **Smart Campaigns & Flexible Combo Offers**: Regular discounts, flash sales, BOGO, Buy X Get Y, multi-slot mix-and-match combo bundles (e.g., 4 Shirts + 1 Pant = ₹2,999), free shipping campaigns, coupons, UTM link builder.
+- **Payments & Logistics**: Razorpay, Cashfree, Stripe, PayPal, Instamojo, PayU, COD (with configurable COD fee), Manual Payment, Shiprocket shipping & EDD, multi-zone shipping & taxes.
+- **Omnichannel & Engagement**: Built-in POS, PWA, mobile app sliders, customer accounts & Google Sign-In (Firebase Auth), order tracking, blog, form builder, newsletters, support tickets, Store MCP (AI Connect), RBAC.
+- **Marketing & Chat Integrations**: Meta Pixel (+ fbclid/fbc/fbp attribution), GA4, GTM, AdRoll, Instagram, WhatsApp, Messenger, Crisp, Tawk.to, Tidio, Google reCAPTCHA v3, SMS Gateways.
+- **Official Storefront Plans**:
+  - Starter: ₹499/month (₹5,988/year) — 1 Store, up to 100 products, 50 GB storage.
+  - Professional: ₹1,024/month (₹12,287/year) — 1 Store, up to 300 products, 100 GB storage, Campaigns, Custom Domain, POS, Shipping, SMS & App API Access.
+  - Ultimate: ₹2,000/month (₹24,000/year) — 1 Store, up to 500 products, 500 GB storage, full commerce suite.
+
+## Developer & Agency Ecosystem (Free Tooling)
+1. **Candy Studio (`@caartzee/theme-sdk` on npm)**:
+   - Native Liquid-inspired `.candy` SSR templates with zero client React bloat.
+   - **46 production-ready native Candy UI sections** (Hero, Product, Category, Promotional/Combo, Brand/Lookbook, Navigation/Cart, 21st.dev-inspired & Futuristic 3D Tilt/Spotlight sections).
+   - **Candy CLI**: `npx @caartzee/theme-sdk init`, `list`, `search`, `add`, `update`, `remove`, `validate`, `doctor`, `install-skill`, `dev`, `push`.
+   - **Candy MCP & Candy Skills**: 18+ MCP tools for Cursor, Claude Code, Codex, and Antigravity, plus optional **21st.dev Bridge** (`convert_ui_to_candy_section`) to convert JSX/TSX & Tailwind into merchant-editable `.candy` sections.
+   - **Official VS Code Extension**: `AkhilJinu.candy-language-support` on VS Code Marketplace.
+2. **Headless Web & Mobile Commerce (`@caartzee/storefront-sdk` on npm)**:
+   - **99+ Developer V2 REST API endpoints** covering bootstrap, products, variants, categories, combo cart evaluation, guest & customer carts, Google Login, payment gateways, Shiprocket shipping, checkout, order tracking, mobile sliders, and custom CSS/JS.
+   - **Real-Time Webhooks**: HMAC-SHA256 signed events for orders, subscriptions, and inventory.
+3. **Partner & Reseller Program**:
+   - **Recurring Commissions** on referred merchant subscriptions.
+   - **Agency Custom Client Plans & Wholesale Reseller Pricing** across automatic partner tiers: Silver (1–10 active stores), Gold (11–30 active stores), Platinum (31+ active stores).
+   - **1-Click Client Store Transfers**: Build client stores, transfer ownership cleanly, and automatically retain editable collaborator scopes.
+   - **Built-In Earnings Ledger, KYC & Payout Queue** in the Developer Portal.
+
+## Security & Architecture
+- Strict per-tenant database isolation (`TenantConnectionManager` + `TenantResolver`).
+- Least-privilege RBAC and revocable `developer_grant_scopes`.
+- SHA-256 registry integrity verification, XSS/CSP template validation, `CandyRestrictedFs` path-traversal protection, sandboxed live previews, and HMAC-SHA256 webhook verification.
+
+## Official Links
+- npm Theme SDK: https://www.npmjs.com/package/@caartzee/theme-sdk
+- npm Storefront SDK: https://www.npmjs.com/package/@caartzee/storefront-sdk
+- Candy VS Code Extension: https://marketplace.visualstudio.com/items?itemName=AkhilJinu.candy-language-support
+- GitHub: https://github.com/natalNineITSolutions/
+- Instagram: https://www.instagram.com/caartzee/
+- LinkedIn: https://www.linkedin.com/company/caartzee
+- YouTube: https://www.youtube.com/@CaartzeeRetail

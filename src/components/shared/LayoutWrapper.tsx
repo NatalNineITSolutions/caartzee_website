@@ -10,7 +10,10 @@ import { MobileMenuProvider } from '@/context/MobileMenuContext';
 
 export default function LayoutWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isStandaloneLanding = pathname?.startsWith('/landing');
+  const isStandaloneLanding =
+    pathname?.startsWith('/landing') ||
+    pathname?.startsWith('/developers') ||
+    pathname?.startsWith('/developer');
   const isHomepage2 = pathname === '/' || pathname?.startsWith('/homepage2');
 
   if (isStandaloneLanding) {

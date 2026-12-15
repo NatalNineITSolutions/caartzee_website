@@ -1,0 +1,28 @@
+'use client';
+import React,{useLayoutEffect,useRef} from 'react';
+import decal from './decal';
+import {colors,services} from './data';
+const diamond=(x,y,w,h)=>`${x},${y-h} ${x+w},${y} ${x},${y+h} ${x-w},${y}`;
+function Cube({x,y,w=32,h=16,depth=36,color,index,selected,onSelect,collector=false}) {
+ return <g className={`cube ${collector?'ccube':selected?'act':''}`} style={{'--c':color,'--t':collector?1:`var(--c${index})`}} onClick={collector?undefined:()=>onSelect(index)} role={collector?undefined:'button'} aria-label={collector?undefined:`Select ${services[index]}`} tabIndex={collector?undefined:0} onKeyDown={e=>{if(!collector&&['Enter',' '].includes(e.key)){e.preventDefault();onSelect(index)}}}>
+ <ellipse className="glow" cx={x} cy={y+h+depth+4} rx={w*1.7} ry={h*.95} fill={`url(#gl${index})`}/>
+ <polygon className="f-left" points={`${x-w},${y} ${x},${y+h} ${x},${y+h+depth} ${x-w},${y+depth}`}/><polygon className="f-right" points={`${x},${y+h} ${x+w},${y} ${x+w},${y+depth} ${x},${y+h+depth}`}/>
+ <polygon className="tint" fill={`url(#tn${index})`} points={`${x-w},${y} ${x},${y+h} ${x},${y+h+depth} ${x-w},${y+depth}`}/><polygon className="tint" fill={`url(#tn${index})`} points={`${x},${y+h} ${x+w},${y} ${x+w},${y+depth} ${x},${y+h+depth}`}/>
+ <polygon className="f-top" points={diamond(x,y,w,h)}/><polygon className="rim" points={diamond(x,y,w,h)}/><polygon className="f-topin" points={diamond(x,y,w/2,h/2)}/>
+ {!collector&&<><line className="stem" x1={x} y1={y-h-10} x2={x} y2={y-h+2}/><circle className="bdg-f" cx={x} cy={y-h-20} r="8.5"/><path className="bdg-g" transform={`translate(${x} ${y-h-20})`} d={['M-3.6,-1.8h7.2M-3.6,1.2h4.6','M-4.4,1.6l2.2,-3.6l2.2,4.2l2.2,-2.4','M0,-3.4l3.1,1.8v3.2L0,3.6l-3.1,-1.8v-3.2z'][index]}/><polygon className="hit" points={`${x},${y-h} ${x+w},${y} ${x+w},${y+depth} ${x},${y+h+depth} ${x-w},${y+depth} ${x-w},${y}`}/></>}
+ </g>
+}
+function Fan({x,color}){return <g className="fan" style={{'--c':color,'--t':'var(--halo)',transformOrigin:`${x}px 394px`}}>{[-1,1].map(side=>{const a=[[x+side*32,360],[x,376],[x,412],[x+side*32,396]];return <g key={side}>{[.95,1.8].map((d,i)=><polygon key={i} className={i?'ly2':'ly1'} points={a.map(([xx,yy])=>`${xx+side*32*d},${yy+16*d}`).join(' ')}/>)}{a.map(([xx,yy],i)=><path key={i} className="fx" d={`M${xx} ${yy}l${side*57.6} 28.8`}/>)}</g>})}</g>}
+function Wire({d,color,stage,visible=1}){const ref=useRef(null);useLayoutEffect(()=>{const group=ref.current;group.style.setProperty('--len',group.querySelector('.wire').getTotalLength()+.5)},[d]);return <g ref={ref} style={{'--c':color,'--t':`var(--${stage})`,opacity:visible}}>{stage==='link3'&&<path className="glowwire" d={d}/>}<path className="wire" d={d}/><path className="dashes" d={d}/></g>}
+
+function bend(x1,y1,x2,y2){if(x1===x2)return `M${x1} ${y1}V${y2}`;const mid=(y1+y2)/2,dir=x2>x1?1:-1,dy=y2>y1?1:-1;return `M${x1} ${y1}V${mid-dy*10}Q${x1} ${mid} ${x1+dir*10} ${mid}H${x2-dir*10}Q${x2} ${mid} ${x2} ${mid+dy*10}V${y2}`}
+export default function Scene({selected,onSelect,agentTop}){return <svg className="wcanvas" viewBox="0 0 520 1600"><defs>{[...colors,'#9aa3af'].map((c,i)=><React.Fragment key={c}><linearGradient id={`tn${i}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor={c} stopOpacity="0"/><stop offset="1" stopColor={c} stopOpacity=".22"/></linearGradient><radialGradient id={`gl${i}`}><stop stopColor={c} stopOpacity={i===3?.3:.45}/><stop offset="1" stopColor={c} stopOpacity="0"/></radialGradient></React.Fragment>)}</defs>
+ {colors.map((c,i)=><Wire key={'a'+i} d={bend(260,577,130+i*130,412)} color={c} stage="link1"/>)}
+ {colors.map((c,i)=><Wire key={'b'+i} d={bend(260,214,130+i*130,344)} color={c} stage="panelt" visible={selected===i?1:0}/>)}
+ <Wire d="M260 675V748" color="#9aa3af" stage="link2"/><Wire d={`M260 1010V${agentTop-8}`} color="#8aa7fb" stage="link3"/>
+ {colors.map((c,i)=><Fan key={c} color={c} x={130+130*i}/>)}
+ <g className="pulse" style={{'--t':'var(--pulse)'}}>{[1.3,1.6,1.95,2.3].map((n,i)=><polygon key={i} className={`ring ${i%2?'bord':'solid'} r${i+1}`} points={diamond(260,652,46*n,23*n)}/>)}</g>
+ <g className="collector" style={{'--t':'var(--otel)'}}><Cube x={260} y={600} w={46} h={23} depth={52} color="#9aa3af" index={3} collector/><g dangerouslySetInnerHTML={{__html:decal}}/></g>
+ <g className="otab" style={{'--t':'var(--tab)'}}><line x1="304" y1="626" x2="326" y2="626" stroke="#ffffff2e"/><rect x="326" y="615" width="110" height="22" rx="2"/><circle className="odot" cx="336" cy="626" r="2.6"/><text x="346" y="629.4">candy engine</text></g>
+ {colors.map((c,i)=><Cube key={c} x={130+130*i} y={360} color={c} index={i} selected={selected===i} onSelect={onSelect}/>)}</svg>}
+export function Rider({small=false}) {return <div className={`olly-rider ${small?'olly-rider--small':'olly-rider--large'}`}><img src={small?'https://assets.21st.dev/42nd/studio/10567c0cd40bc3c498be16f1765b384c4add62b49e118b0eafbe5a573fabcc31/assets/noz.svg':'https://assets.21st.dev/42nd/studio/10567c0cd40bc3c498be16f1765b384c4add62b49e118b0eafbe5a573fabcc31/assets/olly.svg'} alt=""/><svg className="rider-cube" viewBox="0 0 94 80"><g className="rider-emanation rider-emanation--left"><polygon points="-22,36 23,58 23,90 -22,68"/><polygon points="-43,47 2,69 2,101 -43,79"/></g><g className="rider-emanation rider-emanation--right"><polygon points="71,58 116,36 116,68 71,90"/><polygon points="92,69 137,47 137,79 92,101"/></g><polygon points="47,2 92,24 47,46 2,24" fill="#23262e" stroke="#414755"/><polygon points="2,24 47,46 47,78 2,56" fill="#0a0c10" stroke="#292e38"/><polygon points="47,46 92,24 92,56 47,78" fill="#121317" stroke="#333947"/><polygon points="47,9 78,24 47,39 16,24" fill="#292e38" stroke="#414755"/></svg></div>}

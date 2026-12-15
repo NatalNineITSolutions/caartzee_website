@@ -45,6 +45,13 @@ export const mobileMenuData: MobileMenuGroup[] = [
     ],
   },
   {
+    id: 'developers-partners',
+    title: 'Developers & Partners',
+    submenu: [
+      { id: 'developers-page', label: 'Developers & Partners', href: '/developers' },
+    ],
+  },
+  {
     id: 'pricing',
     title: 'Pricing',
     submenu: [

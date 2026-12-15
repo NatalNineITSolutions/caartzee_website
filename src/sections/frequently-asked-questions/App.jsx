@@ -1,0 +1,22 @@
+'use client';
+import {useState} from 'react';
+const portal = 'https://app.caartzee.com';
+const faqs = [
+  {question: 'Is Candy Studio (CLI, MCP, Skills & 46 UI sections) really free?', answer: <>Yes. <a href="https://www.npmjs.com/package/@caartzee/theme-sdk" target="_blank" rel="noopener noreferrer">Candy Studio</a>—including <code>@caartzee/theme-sdk</code>, 46 official native UI sections, Candy MCP, Candy Skills, the <a href="https://marketplace.visualstudio.com/items?itemName=AkhilJinu.candy-language-support" target="_blank" rel="noopener noreferrer">Candy VS Code extension</a>, and <code>@caartzee/storefront-sdk</code>—is completely free for developers and agencies.</>},
+  {question: 'How does the 21st.dev Candy Bridge work?', answer: <>Connect both Caartzee Candy MCP and your own 21st.dev MCP inside Cursor, Claude Code, Codex, or Antigravity. Call <code>convert_ui_to_candy_section</code> to transform JSX/TSX, Tailwind, and Framer Motion patterns into native <code>.candy</code> templates with valid <code>&#123;% schema %&#125;</code>, <code>--sf-*</code> merchant design tokens, and real Caartzee product/category bindings.</>},
+  {question: 'Can I build headless React, Next.js, or mobile apps instead of Candy themes?', answer: <>Yes! Use <a href="https://www.npmjs.com/package/@caartzee/storefront-sdk" target="_blank" rel="noopener noreferrer">@caartzee/storefront-sdk on npm</a> and 99+ V2 Commerce REST APIs to power React, Next.js, Vue, Flutter, or React Native apps—complete with guest &amp; customer carts, combo campaign evaluation, Google Login, Razorpay/Cashfree/Stripe, Shiprocket shipping, order tracking, custom CSS/JS, and real-time webhooks.</>},
+  {question: 'How do client store transfers and recurring partner commissions work?', answer: <>Create a client development store in the Developer Portal, customize it, and transfer ownership to your client in one click. Once accepted, you automatically retain scoped collaborator access (editable anytime) and earn recurring commissions on your client’s active Caartzee subscription—tracked transparently with KYC &amp; payouts.</>},
+  {question: 'How do merchants edit sections I install with Candy CLI?', answer: <>Every official and converted section ships with a validated <code>&#123;% schema %&#125;</code>, <code>&#123;&#123; block.candy_attributes &#125;&#125;</code>, and <code>--sf-*</code> design tokens. Merchants can edit headings, images, product limits, colors, and repeatable blocks live inside the visual Theme Editor without touching code.</>},
+  {question: 'How do I safely test against a real merchant store without risking production data?', answer: <>Request scoped, revocable store access from the Developer Portal (the merchant approves exact permissions like theme preview, products, or orders). Run <code>npx @caartzee/theme-sdk validate</code> and test inside isolated preview/sandbox sessions before pushing or publishing.</>}
+];
+function Arrow(){return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>}
+function Faq({item,index}){
+  const [open,setOpen]=useState(false);
+  return <div className={`faq-item${open?' open':''}`}>
+    <button type="button" aria-expanded={open} aria-controls={`answer-${index}`} id={`question-${index}`} onClick={()=>setOpen(!open)}>
+      <span>{item.question}</span><span className="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div className="answer-grid" id={`answer-${index}`} aria-labelledby={`question-${index}`} inert={!open}><div className="answer-clip"><p>{item.answer}</p></div></div>
+  </div>
+}
+export default function App(){return <main><section id="faq" className="faq-section" aria-label="Frequently asked questions"><div className="faq-layout"><div className="intro"><h2>Your questions,<br/><span>answered.</span></h2><p>Quick answers for developers, freelancers, and agencies building on Caartzee.</p><div className="actions"><a className="action primary" href="/contact-us">Contact Partner Team<Arrow/></a><a className="action secondary" href="/developers/docs?tab=candy">Read Developer Docs<Arrow/></a></div></div><div className="accordion">{faqs.map((item,i)=><Faq key={item.question} item={item} index={i}/>)}</div></div></section></main>}

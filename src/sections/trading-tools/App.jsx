@@ -4,79 +4,73 @@ import { ShinyButton } from '@/components/ui/shiny-button';
 
 const problems = [
   {
-    tag: '01 · Missed Orders',
-    title: 'Orders everywhere',
-    body: 'Orders arrive on WhatsApp, Instagram DMs and phone calls, and something always gets missed.',
+    tag: '01 · Share',
+    title: 'Send one shop link',
+    body: 'Post your store link on WhatsApp Status or Instagram so customers can see the whole collection.',
   },
   {
-    tag: '02 · Limited Reach',
-    title: 'Only walk-in customers',
-    body: 'People who live a few streets away cannot find you, and customers in other towns never will.',
+    tag: '02 · Sell',
+    title: 'Let customers choose',
+    body: 'Show prices, sizes and colours with each photo. Customers can check what’s in stock and place an order.',
   },
   {
-    tag: '03 · High Commissions',
-    title: 'Marketplace fees',
-    body: 'You do the work, and the marketplace takes a cut and keeps your customers.',
+    tag: '03 · Pack',
+    title: 'See what to send',
+    body: 'Find the items, payment status and delivery address together for every online order.',
   },
 ];
 
 const commerceCapabilities = [
-  'No-code e-commerce website builder',
-  'Custom domains & managed hosting',
-  'Product, category & inventory management',
-  'Order & customer management',
-  'Online payment gateway integrations',
-  'Shipping & delivery management',
-  'Discounts, coupons & campaigns',
-  'Sales analytics & business reports',
-  'SEO & marketing integrations',
-  'Customizable storefront themes',
-  'Real-time theme editor',
-  'Mobile-friendly shopping experience',
+  'Product photos and prices',
+  'Stock by size and colour',
+  'UPI and cash on delivery',
+  'Local delivery charges',
+  'Coupons and combo offers',
+  'Order tracking',
 ];
 
 const cards = [
   {
-    title: 'Your own online store',
-    text: 'A store with your name, your products and your prices, easy to use on any phone.',
-    pill: 'Mobile-first storefront',
-    videoLabel: 'Caartzee Storefront Demo',
+    title: 'A website for your shop',
+    text: 'Choose a design, add your shop name and upload product photos. See how it looks on a phone.',
+    pill: 'See a sample store',
+    videoLabel: 'Your online shop',
     video: '/video/The_Caartzee_Business_Ecosyste.mp4',
     href: '#demo-form',
     theme: 'purple',
   },
   {
-    title: 'Orders in one dashboard',
-    text: 'See every order, update its status and keep your customers informed automatically.',
-    pill: 'Zero missed orders',
-    videoLabel: 'Live Orders & Sales Navigator',
+    title: 'Orders in one place',
+    text: 'Check which orders are paid, which need packing and which are on the way.',
+    pill: 'See how orders work',
+    videoLabel: 'Online orders',
     video: '/videos/sales navigator.mp4',
     href: '#demo-form',
     theme: 'dark',
   },
   {
     title: 'Payments and delivery',
-    text: 'Let customers pay online via UPI, cards & netbanking and get their orders delivered smoothly.',
-    pill: 'UPI · Cards · Shipping',
-    videoLabel: 'Checkout & Shipping Flow',
+    text: 'Offer UPI, cards or cash on delivery. Set delivery fees for your town and other cities.',
+    pill: 'Explore payment options',
+    videoLabel: 'Payment and shipping',
     video: '/video/landing/payments-delivery.mp4',
-    href: '#demo-form',
+    href: '#integrations',
     theme: 'light',
   },
   {
     title: 'Help in your language',
-    text: 'Talk to a real person who understands retail, in Tamil or English, whenever you need help.',
-    pill: 'Tamil & English support',
-    videoLabel: 'Tamil & English Retail Support',
+    text: 'Ask our team in Tamil or English how to add products, update prices or handle your first order.',
+    pill: 'Book a free demo',
+    videoLabel: 'Tamil and English support',
     video: '/video/landing/language-support.mp4',
     href: '#demo-form',
     theme: 'dark',
   },
   {
-    title: 'Caartzee Commerce Infrastructure',
-    text: 'Not just a website builder—automate coupons, SEO, real-time theme editing, sales analytics, and recurring revenue from one unified India-first ecosystem.',
-    pill: 'Automation · Analytics · Recurring Revenue',
-    videoLabel: 'Caartzee Commerce Ecosystem',
+    title: 'Offers for your customers',
+    text: 'Run a Pongal sale, give a coupon to regulars or offer two shirts and a pair of trousers for one price.',
+    pill: 'Compare plans',
+    videoLabel: 'Prices and offers',
     video: '/video/landing/recurring-payments.mp4',
     href: '#plans',
     theme: 'purple',
@@ -217,11 +211,11 @@ export default function App() {
   }
 
   return (
-    <main>
-      <section className="problems-band" id="problems" aria-label="Sound familiar">
+    <>
+      <section className="problems-band" id="problems" aria-label="Selling on WhatsApp">
         <div className="problems-header">
-          <h3>Sound familiar?</h3>
-          <p>Running a shop is already hard work. Selling online should not make it harder.</p>
+          <h3>Taking orders on WhatsApp?</h3>
+          <p>Keep chatting with customers. Let your website handle the orders.</p>
         </div>
         <div className="problems-grid">
           {problems.map((p) => (
@@ -243,15 +237,14 @@ export default function App() {
         <div className="intro">
           <div className="headline">
             <h2>
-              Caartzee Commerce
+              Online store builder
               <br />
-              built <BrandEmblem /> to scale
+              for your <BrandEmblem /> shop
             </h2>
             <p className="intro-sub">
-              Caartzee is an India-focused commerce platform empowering entrepreneurs, retailers, brands, developers,
-              and agencies to build, manage, automate, and scale online businesses from a single ecosystem.
+              With Caartzee, you can change a price, mark a saree as sold out or add a new collection yourself. No coding needed.
             </p>
-            <div className="commerce-pills" aria-label="Caartzee Commerce features">
+            <div className="commerce-pills" aria-label="Online store features">
               {commerceCapabilities.map((item) => (
                 <span key={item} className="commerce-pill">
                   <span className="commerce-pill-dot" aria-hidden="true" />
@@ -283,7 +276,7 @@ export default function App() {
           <div className="toolbar">
             <div className="badge">
               <Icon type="swap" />
-              <h3>Store Builder</h3>
+              <h3>Store features</h3>
             </div>
             <div className="arrows">
               <button
@@ -334,6 +327,6 @@ export default function App() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 import { footerLinks } from '@/data/footer-data';
 import { cn } from '@/utils/cn';
-import facebook from '@public/images/icons/facebook.svg';
 import instagram from '@public/images/icons/instagram.svg';
 import linkedin from '@public/images/icons/linkedin.svg';
 import youtube from '@public/images/icons/youtube.svg';
@@ -24,24 +23,26 @@ const Footer = ({ className }: { className?: string }) => {
                 Caartzee helps you build better eCommerce businesses with flexible tools, powerful automation, in-depth documentation, and a team dedicated to scaling your growth.
               </p>
               <div className="flex items-center gap-3">
-                <Link target="_blank" href="https://www.facebook.com/profile.php?id=61551430929394#">
-                  <span className="sr-only">Facebook</span>
-                  <Image className="size-6" src={facebook} alt="Facebook" />
+                <Link target="_blank" rel="noopener noreferrer" href="https://github.com/natalNineITSolutions/">
+                  <span className="sr-only">GitHub</span>
+                  <svg className="size-6 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
                 </Link>
                 <div className="bg-stroke-1/20 h-6 w-px" />
-                <Link target="_blank" href="https://www.instagram.com/caartzee">
+                <Link target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/caartzee/">
                   <span className="sr-only">Instagram</span>
                   <Image className="size-6" src={instagram} alt="Instagram" />
                 </Link>
                 <div className="bg-stroke-1/20 h-6 w-px" />
-                <Link target="_blank" href="https://youtube.com/@natalnine">
-                  <span className="sr-only">Youtube</span>
-                  <Image className="size-6" src={youtube} alt="Youtube" />
-                </Link>
-                <div className="bg-stroke-1/20 h-6 w-px" />
-                <Link target="_blank" href="https://www.linkedin.com/company/natal-nine-it-solution/">
+                <Link target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/caartzee">
                   <span className="sr-only">LinkedIn</span>
                   <Image className="size-6" src={linkedin} alt="LinkedIn" />
+                </Link>
+                <div className="bg-stroke-1/20 h-6 w-px" />
+                <Link target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@CaartzeeRetail">
+                  <span className="sr-only">YouTube</span>
+                  <Image className="size-6" src={youtube} alt="YouTube" />
                 </Link>
               </div>
 

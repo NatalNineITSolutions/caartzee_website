@@ -1,0 +1,24 @@
+@keyframes telemetry-stabilization-dot-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .65; transform: scale(1.4); } }
+
+.telemetry-stabilization-root {
+  isolation: isolate;
+}
+
+@scope (.telemetry-stabilization-root) {
+* { box-sizing: border-box; }
+:scope, :scope, #root { margin: 0; min-height: 100%; background: #0a0c10; }
+.telemetry-section { width: 100%; padding-bottom: 64px; }
+.illustration-border { overflow: hidden; border-bottom: 1px solid #23262e; background: #0a0c10; }
+.telemetry-surface { height: 460px; width: 100%; position: relative; overflow: hidden; }
+canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.event-overlay { position: absolute; inset: 0; pointer-events: none; }
+.event-pill { position: absolute; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 6px 13px 6px 10px; border: 1px solid #23262e; border-radius: 100px; background: rgba(10,12,16,.6); color: #adb4c2; font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; letter-spacing: .04em; white-space: nowrap; transform: translateX(-50%) scale(.6); opacity: 0; filter: blur(6px); transition: filter .55s cubic-bezier(.22,1,.36,1), scale .55s cubic-bezier(.22,1,.36,1), opacity .4s; }
+.event-pill.visible { opacity: 1; filter: blur(0); scale: 1; }
+.event-pill.fading { opacity: 0; filter: blur(4px); scale: .85; transition: filter .5s, scale .5s, opacity .5s; }
+.event-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px 2px color-mix(in srgb,var(--accent) 60%,transparent); animation: telemetry-stabilization-dot-pulse 2s ease-in-out infinite; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media(max-width:1279px) { .telemetry-surface { height:420px; } }
+@media(max-width:767px) { .telemetry-section { display:none; } }
+@media(prefers-reduced-motion:reduce) { .event-pill { transition:none; } .event-dot { animation:none; } }
+}

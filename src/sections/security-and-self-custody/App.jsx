@@ -2,47 +2,41 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ShinyButton } from '@/components/ui/shiny-button';
 
-const retailCategories = [
-  'Clothing and boutiques',
-  'Grocery and provisions',
-  'Electronics and mobiles',
-  'Gifts and home decor',
-  'D2C brands',
-];
+const retailCategories = ['Sarees and textiles', 'Groceries', 'Mobiles', 'Home decor', 'Boutiques'];
 
 const cards = [
   {
-    badge: 'Fashion & D2C',
-    title: 'Clothing, boutiques & D2C brands',
-    text: 'Showcase saree collections, apparel sizes, and seasonal drops with fast mobile checkout and WhatsApp alerts.',
-    videoLabel: 'Boutique Storefront & Catalog Demo',
+    badge: 'Sarees and boutiques',
+    title: 'Sell sarees online',
+    text: 'Show the border, blouse piece and fabric up close. Let customers choose a colour and see the price.',
+    videoLabel: 'Product photos and colours',
     video: '/video/The_Caartzee_Business_Ecosyste.mp4',
     color: '#ffffff',
     dark: false,
   },
   {
-    badge: 'Local Essentials',
-    title: 'Grocery, electronics & home decor',
-    text: 'Built for everyday retail shops across Tamil Nadu—manage inventory, COD, UPI payments, and local delivery.',
-    videoLabel: 'Retail Checkout, UPI & Delivery Flow',
+    badge: 'Grocery shops',
+    title: 'Take local grocery orders',
+    text: 'List rice by pack size, set a delivery fee for your area and offer free delivery above a minimum order.',
+    videoLabel: 'Local delivery',
     video: '/video/landing/payments-delivery.mp4',
     color: '#f3efff',
     dark: false,
   },
   {
-    badge: 'Developers Partnership',
-    title: 'Build custom storefronts & apps',
-    text: 'Use Caartzee Storefront APIs, webhooks, and SDKs to build bespoke themes, ERP connectors, and retail plugins.',
-    videoLabel: 'Storefront APIs & Orders Dashboard',
+    badge: 'Mobile shops',
+    title: 'Track stock by model',
+    text: 'List each phone by colour and storage size. Check which models are available before you pack an order.',
+    videoLabel: 'Stock and orders',
     video: '/videos/sales navigator.mp4',
     color: '#2a1f4d',
     dark: true,
   },
   {
-    badge: 'Agency & Tech Partners',
-    title: 'Earn recurring partner revenue',
-    text: 'Onboard Tamil Nadu retailers to Caartzee and earn recurring commissions with sandbox access and priority engineering support.',
-    videoLabel: 'Partner Onboarding & Recurring Revenue',
+    badge: 'Gifts and home decor',
+    title: 'Offer festival gift sets',
+    text: 'Sell a brass lamp on its own or pair it with a set of diyas at a special price for Deepavali.',
+    videoLabel: 'Combo offers',
     video: '/video/landing/recurring-payments.mp4',
     color: '#ffffff',
     dark: false,
@@ -75,10 +69,10 @@ function Card({ data }) {
   return (
     <a
       className={`card ${data.dark ? 'is-dark' : ''}`}
-      href="#developers-partnership"
+      href="#demo-form"
       style={{ backgroundColor: data.color }}
       draggable="false"
-      aria-label={data.title}
+      aria-label={`${data.title} – book a free demo`}
     >
       <div className="card-top">
         <span className="card-badge">{data.badge}</span>
@@ -131,7 +125,7 @@ export default function App() {
   };
 
   return (
-    <main>
+    <>
       <section id="security" className={`dark ${spread ? 'spread' : ''}`} style={{ '--card-width': `${cw}px`, '--gap': `${gap}px` }}>
         <div className="heading-area" id="tamil-nadu">
           <div className="heading">
@@ -141,7 +135,7 @@ export default function App() {
               across <Ghost /> Tamil Nadu
             </h2>
             <p className="heading-sub">
-              Whether you run a small boutique or a growing D2C brand, Caartzee helps you sell online with less effort.
+              A customer who visits your shop in Madurai can order again from Chennai using the same store link.
             </p>
             <div className="pills-row" aria-label="Supported retail categories">
               {retailCategories.map((cat) => (
@@ -151,18 +145,18 @@ export default function App() {
               ))}
             </div>
             <p className="cities-line">
-              Retailers in Chennai, Coimbatore, Madurai, Tiruchirappalli, Salem, Tiruppur and beyond.
+              Choose where you deliver and how much to charge.
             </p>
             <div style={{ marginTop: '36px', display: 'flex', justifyContent: 'center' }}>
               <ShinyButton
-                label="Explore Developers Partnership"
+                label="Book my free demo"
                 fillColor="#1c192b"
                 onClick={() =>
-                  document.getElementById('developers-partnership')?.scrollIntoView({ behavior: 'smooth' })
+                  document.getElementById('demo-form')?.scrollIntoView({ behavior: 'smooth' })
                 }
                 style={{ padding: '15px 28px', fontSize: '18px' }}
               >
-                <span>Explore Developers Partnership</span>
+                <span>Book my free demo</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M18 15V6M18 6H9M18 6L6.25 17.75"
@@ -189,7 +183,7 @@ export default function App() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <h3>Retailers &amp; Developers</h3>
+              <h3>Shop examples</h3>
             </div>
             <div className="controls">
               <button aria-label="Previous slide" disabled={slide === 0} onClick={() => change(slide - 1)}>
@@ -205,7 +199,7 @@ export default function App() {
             className="rail"
             ref={rail}
             tabIndex={0}
-            aria-label="Retail categories and developer partnership"
+            aria-label="Examples by type of shop"
             onKeyDown={(e) => {
               if (e.key === 'ArrowRight') change(slide + 1);
               if (e.key === 'ArrowLeft') change(slide - 1);
@@ -266,74 +260,7 @@ export default function App() {
             </ul>
           </div>
         </div>
-
-        <div className="dev-partner-card" id="developers-partnership">
-          <div>
-            <span className="dev-eyebrow">Developers Partnership Program</span>
-            <h3>Build, integrate &amp; grow with Caartzee</h3>
-            <p>
-              Are you a web developer, agency, or tech consultant helping Tamil Nadu businesses go online? Partner with
-              Caartzee to launch client stores faster with our Storefront APIs, custom themes, and webhooks.
-            </p>
-            <ul className="dev-perks">
-              <li>
-                <span className="dev-dot" />
-                <span>Recurring revenue share on client stores</span>
-              </li>
-              <li>
-                <span className="dev-dot" />
-                <span>Full Storefront API, webhooks &amp; SDK access</span>
-              </li>
-              <li>
-                <span className="dev-dot" />
-                <span>Free developer sandbox &amp; staging stores</span>
-              </li>
-              <li>
-                <span className="dev-dot" />
-                <span>Co-marketing &amp; priority engineering support</span>
-              </li>
-            </ul>
-            <div className="dev-cta-row">
-              <ShinyButton
-                label="Become a Developer Partner"
-                fillColor="#6d3df5"
-                accentColor="#ffffff"
-                accentSoftColor="#ede9fe"
-                onClick={() => (window.location.href = '/affiliates')}
-                style={{ padding: '16px 28px', fontSize: '17px' }}
-              />
-              <a href="/documentation" className="dev-btn-secondary">
-                Explore API Docs
-              </a>
-            </div>
-          </div>
-
-          <div className="dev-code-panel" aria-label="Developer partner highlights">
-            <div className="dev-code-header">
-              <span>caartzee-partner-sdk</span>
-              <span>REST · Webhooks · Themes</span>
-            </div>
-            <div className="dev-metrics">
-              <div className="dev-metric">
-                <strong>20%+</strong>
-                <span>Recurring partner commission</span>
-              </div>
-              <div className="dev-metric">
-                <strong>Sandbox</strong>
-                <span>Unlimited dev &amp; test stores</span>
-              </div>
-              <div className="dev-metric">
-                <strong>API First</strong>
-                <span>Headless &amp; custom storefronts</span>
-              </div>
-              <div className="dev-metric">
-                <strong>Dedicated</strong>
-                <span>Direct engineering channel</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
-    </main>
+    </>
   );
 }

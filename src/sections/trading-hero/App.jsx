@@ -61,7 +61,7 @@ export default function App() {
       setSubmitted(true);
       emitToast(
         'success',
-        'Free 30-Min Demo Booked!',
+        'Demo request received',
         `Thanks ${formData.name}! Our Tamil Nadu team will call you on ${cleanPhone} during your ${formData.callTime.toLowerCase()} slot.`
       );
     } catch (err) {
@@ -72,7 +72,7 @@ export default function App() {
   };
 
   return (
-    <main className="trading-section" id="top">
+    <div className="trading-section" id="top">
       <section className="trading-hero" aria-labelledby="hero-title">
         <video
           className="hero-video desktop-video"
@@ -98,19 +98,22 @@ export default function App() {
 
         <div className="hero-grid">
           <div className="hero-content">
-            <span className="hero-eyebrow">Built for Tamil Nadu Retailers · Plans start at Rs. 499 / month</span>
-            <h1 id="hero-title">Take your retail shop online, without the headache</h1>
+            <span className="hero-eyebrow">For Tamil Nadu retailers</span>
+            <h1 id="hero-title">Create your own online store</h1>
             <p className="hero-sub">
-              Caartzee is an all-in-one ecommerce platform for retailers in Tamil Nadu. Set up your online store,
-              take orders and manage everything from one simple place. No technical skills needed.
+              Show your products and prices on your own website. Share the link on WhatsApp so customers can
+              order and pay by UPI or cash on delivery.
             </p>
+            <p className="hero-price-note">From ₹499/month · Help in Tamil and English</p>
             <div className="hero-cta-row">
               <ShinyButton
-                label="Start Today"
-                onClick={() => window.open('https://app.caartzee.com/advanced', '_blank', 'noopener,noreferrer')}
+                label="Create my store"
+                fillColor="#6d3df5"
+                accentColor="#ffffff"
+                onClick={() => window.open('https://app.caartzee.com/signup', '_blank', 'noopener,noreferrer')}
                 style={{ padding: '18px 32px', fontSize: '18px' }}
               >
-                <span>Start Today</span>
+                <span>Create my store</span>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12h14M13 5l7 7-7 7"
@@ -137,11 +140,13 @@ export default function App() {
           </div>
 
           <div className="demo-card" id="demo-form">
-            <h3>See your shop online in a free 30 minute demo</h3>
-            <p className="demo-card-sub">We will show you a store with products like yours.</p>
+            <h2>Book a free 30-minute demo</h2>
+            <p className="demo-card-sub">
+              See how to add a product and take your first order. <span lang="ta">தமிழிலும் பேசலாம்.</span>
+            </p>
             {submitted ? (
               <div className="demo-success" role="status">
-                <h4>Demo request received!</h4>
+                <h3>Demo request received!</h3>
                 <p>
                   Thank you, {formData.name}. Our Tamil Nadu team will call you on {formData.phone} during your{' '}
                   {formData.callTime.toLowerCase()} slot.
@@ -152,7 +157,7 @@ export default function App() {
                   style={{ padding: '0 24px' }}
                   onClick={() => setSubmitted(false)}
                 >
-                  Book another slot
+                  Request another demo
                 </button>
               </div>
             ) : (
@@ -169,7 +174,7 @@ export default function App() {
                   />
                 </div>
                 <div className="form-field">
-                  <label htmlFor="caartzee-phone">Phone or WhatsApp number (10 digits)</label>
+                  <label htmlFor="caartzee-phone">Mobile or WhatsApp number</label>
                   <input
                     id="caartzee-phone"
                     required
@@ -178,7 +183,7 @@ export default function App() {
                     maxLength={10}
                     pattern="[0-9]{10}"
                     title="Enter a 10-digit mobile number"
-                    placeholder="9876543210"
+                    placeholder="10-digit number"
                     value={formData.phone}
                     onChange={(e) => {
                       const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -199,11 +204,11 @@ export default function App() {
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   >
-                    <option>Clothing and boutique</option>
+                    <option value="Clothing and boutique">Sarees, clothing and boutiques</option>
                     <option>Grocery and provisions</option>
                     <option>Electronics and mobiles</option>
                     <option>Gifts and home decor</option>
-                    <option>D2C brands</option>
+                    <option value="D2C brands">My own brand</option>
                     <option>Other retail shop</option>
                   </select>
                 </div>
@@ -216,9 +221,9 @@ export default function App() {
                       onChange={(e) => setFormData({ ...formData, currentChannel: e.target.value })}
                     >
                       <option>Only in my shop</option>
-                      <option>Shop + WhatsApp / Instagram</option>
-                      <option>Marketplaces (Amazon / Flipkart)</option>
-                      <option>Already have a website</option>
+                      <option value="Shop + WhatsApp / Instagram">WhatsApp or Instagram</option>
+                      <option value="Marketplaces (Amazon / Flipkart)">Amazon or Flipkart</option>
+                      <option value="Already have a website">My website</option>
                     </select>
                   </div>
                   <div className="form-field">
@@ -241,7 +246,7 @@ export default function App() {
                   style={{ width: '100%', height: '54px', fontSize: '17px', marginTop: '6px' }}
                 />
                 <p className="demo-reassurance">
-                  Free, no card needed. We will call you back within minutes during working hours.
+                  No card needed. We’ll call to confirm a time.
                 </p>
               </form>
             )}
@@ -249,10 +254,8 @@ export default function App() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Trusted retailers">
-        <p className="trust-label">
-          <strong>500+</strong> retailers already sell online with Caartzee
-        </p>
+      <section className="trust-strip" aria-label="Example stores">
+        <p className="trust-label">Visit shops that sell with Caartzee</p>
         <div className="trust-logos" aria-label="Live Caartzee client stores">
           {clientLogos.map((client) => (
             <a
@@ -268,6 +271,6 @@ export default function App() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

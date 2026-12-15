@@ -14,14 +14,14 @@ function Ghost() {
 
 export default function App() {
   return (
-    <main>
+    <>
       <section className="download-section" id="testimonial" aria-label="Customer story and final call to action">
         <article className="testimonial-card" aria-label="Retailer testimonial">
           <div className="owner-avatar" aria-hidden="true">
             SK
           </div>
           <div>
-            <p className="testimonial-tamil">
+            <p className="testimonial-tamil" lang="ta">
               &ldquo;முன்பு WhatsApp-ல வர்ற ஆர்டர்கள் அடிக்கடி மிஸ் ஆகும். இப்போ Caartzee வந்ததுக்கு அப்புறம் எல்லா
               ஆர்டரும் ஒரே டாஷ்போர்டில் தெளிவாக வருகிறது.&rdquo;
             </p>
@@ -37,7 +37,7 @@ export default function App() {
 
         <div className="download-content">
           <h3>
-            Book a free demo and we will show you how an online store for your retail business can work.
+            See a sample order from start to finish in a free 30-minute demo.
           </h3>
           <h2>Ready to see</h2>
           <h2>
@@ -75,6 +75,6 @@ export default function App() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

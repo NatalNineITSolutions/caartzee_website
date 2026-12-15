@@ -160,14 +160,13 @@ function IntegrationRow({ items, reverse, duration }) {
 
 export default function App() {
   return (
-    <main>
+    <>
       <section className="integrations" id="integrations" aria-labelledby="integrations-title">
         <div className="section-wrap">
           <header className="section-head">
-            <h2 id="integrations-title">Connect with your favorite tools</h2>
+            <h2 id="integrations-title">Get paid and arrange delivery</h2>
             <p>
-              Connect Caartzee with Indian payment gateways, shipping partners, WhatsApp, analytics, and AI tools in
-              just a few clicks, with new integrations added constantly.
+              Accept UPI payments through Razorpay or Cashfree, ship with Shiprocket and answer questions on WhatsApp.
             </p>
           </header>
           <div className="marquee">
@@ -176,7 +175,7 @@ export default function App() {
             ))}
             <div className="integrations-foot">
               <a className="browse" href="/integration">
-                Browse all integrations
+                See supported services
                 <svg
                   width="16"
                   height="16"
@@ -195,6 +194,6 @@ export default function App() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

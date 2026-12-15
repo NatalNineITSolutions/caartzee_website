@@ -1,0 +1,351 @@
+[
+  {
+    "title": "Start a project",
+    "id": "start-a-project",
+    "blocks": [
+      {
+        "html": "<p>Install Node.js 22 or later. In Developer Portal → Theme SDK, create or select a theme app. Use its slug in place of <code>my-theme</code>. Run these commands in PowerShell. On macOS or Linux use <code>npm</code> and <code>npx</code> in place of <code>npm.cmd</code> and <code>npx.cmd</code>.</p>\n"
+      },
+      {
+        "language": "powershell",
+        "code": "npx.cmd --yes --package=@caartzee/theme-sdk@latest caartzee-theme init my-theme --engine candy --tailwind\ncd my-theme\nnpm.cmd install\nnpm.cmd run dev"
+      },
+      {
+        "html": "<p>Pass <code>--tailwind</code> to scaffold Tailwind CSS v4 (<code>src/styles.css</code> → <code>assets/theme.css</code>, run <code>npm.cmd run dev:css</code> alongside <code>dev</code>). For an existing project, open the theme folder containing both <code>package.json</code> and <code>candy.config.json</code>, then run <code>npm.cmd install @caartzee/theme-sdk@latest</code>.</p>\n"
+      }
+    ]
+  },
+  {
+    "title": "Install UI Sections via Candy CLI",
+    "id": "install-ui-sections-cli",
+    "blocks": [
+      {
+        "html": "<p><strong>Fastest Terminal Workflow:</strong> Candy Studio ships <strong>46 production-ready, merchant-editable native sections</strong> (including Hero, Product, Category, Combo/Promo, Brand, Navigation, 21st.dev-inspired, and Futuristic dark spatial sections) that you can install directly into any Candy theme project using <code>@caartzee/theme-sdk</code>.</p>\n"
+      },
+      {
+        "language": "powershell",
+        "code": "# 1. Initialize a Candy theme (if starting from scratch)\nnpx @caartzee/theme-sdk init my-storefront\ncd my-storefront\n\n# 2. Browse or search the 46 registry sections\nnpx @caartzee/theme-sdk list\nnpx @caartzee/theme-sdk search futuristic\nnpx @caartzee/theme-sdk info hero-spotlight-kinetic\n\n# 3. Install one or multiple sections in a single command\nnpx @caartzee/theme-sdk add hero-spotlight-kinetic product-grid-3d-tilt promo-holographic-drop\n\n# 4. Preview dry-run, update, or remove cleanly\nnpx @caartzee/theme-sdk add combo-offer-banner --dry-run\nnpx @caartzee/theme-sdk update hero-spotlight-kinetic --force\nnpx @caartzee/theme-sdk remove combo-offer-banner\n\n# 5. Install Candy Studio AI Skills for Cursor / Claude Code / Codex / Antigravity\nnpx @caartzee/theme-sdk install-skill --client cursor\n\n# 6. Validate and preview locally\nnpx @caartzee/theme-sdk validate\nnpx @caartzee/theme-sdk dev"
+      },
+      {
+        "html": "<p><strong>What <code>add</code> does automatically:</strong></p>\n<ul>\n<li>Verifies SHA-256 package integrity and validates Candy schema &amp; security rules.</li>\n<li>Writes the native template to <code>sections/&lt;id&gt;.candy</code>.</li>\n<li>Appends scoped CSS into <code>assets/theme.css</code> (and optional vanilla JS into <code>assets/theme.js</code>) inside marked blocks so re-running never duplicates styles or scripts.</li>\n<li>Records the installed version and checksum in <code>.candy-registry.lock.json</code>.</li>\n<li>Never silently overwrites developer-customized files — pass <code>--force</code> if you intentionally want to reset a section.</li>\n</ul>\n<p>Then render the installed sections in <code>templates/index.candy</code> (or let merchants add &amp; customize them directly in the Theme Editor):</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "{% section 'hero-spotlight-kinetic' %}\n{% section 'product-grid-3d-tilt' %}\n{% section 'promo-holographic-drop' %}"
+      }
+    ]
+  },
+  {
+    "title": "Read a Candy template",
+    "id": "read-a-candy-template",
+    "blocks": [
+      {
+        "html": "<table>\n<thead>\n<tr><th>Annotation or expression</th><th>What it does</th></tr>\n</thead>\n<tbody>\n<tr><td><code>{{ product.title | escape }}</code></td><td>Outputs a product title as text.</td></tr>\n<tr><td><code>{% assign heading = section.settings.heading %}</code></td><td>Names a value for the current render. The assignment lasts for that render.</td></tr>\n<tr><td><code>{% if customer %}…{% endif %}</code></td><td>Shows markup when the page context supplies a customer.</td></tr>\n<tr><td><code>{% for item in products %}…{% else %}…{% endfor %}</code></td><td>Renders each result and provides an empty state.</td></tr>\n<tr><td><code>{% render 'product-card', product: item %}</code></td><td>Calls <code>snippets/product-card.candy</code> and passes the product explicitly.</td></tr>\n<tr><td><code>{% section 'store-story' %}</code></td><td>Renders <code>sections/store-story.candy</code>.</td></tr>\n<tr><td><code>{% schema %}…{% endschema %}</code></td><td>Declares the section’s editor controls using JSON.</td></tr>\n<tr><td><code>{{ block.candy_attributes }}</code></td><td>Associates the enclosing HTML element with its block in the theme editor.</td></tr>\n<tr><td><code>{% comment %}…{% endcomment %}</code></td><td>Leaves a note for theme authors.</td></tr>\n</tbody>\n</table>\n"
+      }
+    ]
+  },
+  {
+    "title": "Add a merchant-editable section",
+    "id": "add-a-merchant-editable-section",
+    "blocks": [
+      {
+        "html": "<p>Create <code>sections/store-story.candy</code> with the following contents. A merchant can edit the heading and add or reorder individual lines of text.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "<section class=\"store-story\">\n  <h2>{{ section.settings.heading | escape }}</h2>\n  {% for block in section.blocks %}\n    <p {{ block.candy_attributes }}>{{ block.settings.text | escape }}</p>\n  {% endfor %}\n</section>\n{% schema %}\n{\n  \"type\": \"store-story\",\n  \"name\": \"Store story\",\n  \"category\": \"Content\",\n  \"allowedRegions\": [\"body\"],\n  \"settings\": [\n    { \"id\": \"heading\", \"type\": \"text\", \"label\": \"Heading\", \"default\": \"Our story\" }\n  ],\n  \"blocks\": [\n    { \"type\": \"paragraph\", \"name\": \"Paragraph\", \"settings\": [\n      { \"id\": \"text\", \"type\": \"textarea\", \"label\": \"Text\", \"default\": \"Tell your story.\" }\n    ] }\n  ],\n  \"presets\": [{ \"name\": \"Store story\", \"blocks\": [] }]\n}\n{% endschema %}"
+      },
+      {
+        "html": "<p>In the generated starter, add <code>{% section 'store-story' %}</code> to <code>templates/index.candy</code> where the section should appear. Add its styles to <code>assets/theme.css</code>. Run <code>npx.cmd caartzee-theme sync-manifest .</code> and review the changes to <code>manifest.json</code>. In the editor, change the heading, add a Paragraph, save the draft, and reopen it to check the saved values.</p>\n"
+      }
+    ]
+  },
+  {
+    "title": "Create a new page",
+    "id": "create-a-new-page",
+    "blocks": [
+      {
+        "html": "<p>For a merchant content page such as <strong>Size guide</strong>, create a page in the merchant’s Pages screen, give it the slug <code>size-guide</code>, add its content, and publish it. Link to <code>/pages/size-guide</code> from the store menu. The storefront resolves the slug against the merchant’s saved pages. Several pages can share one template.</p>\n<p>In the generated starter, create <code>templates/page.candy</code> to style the shared content view. The layout named <code>theme</code> provides the page shell. A theme using Caartzee’s shared storefront shell can use just the article fragment. On shell themes, a custom page with saved body sections renders those sections first.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "{% layout 'theme' %}\n<article class=\"content-page\">\n  <h1>{{ page.title | escape }}</h1>\n  {% if page.content != blank %}\n    <p>{{ page.content | strip_html | escape }}</p>\n  {% endif %}\n</article>"
+      },
+      {
+        "html": "<p>That example displays plain text. For a page composed of images, text, and other editable sections, build the page body in the page editor. Preview <code>/pages/size-guide</code> locally to check template styling, then open the merchant’s draft or staging storefront to check the saved content and menu link. A new template filename alone does not register a URL.</p>\n"
+      }
+    ]
+  },
+  {
+    "title": "Bind store data",
+    "id": "bind-store-data",
+    "blocks": [
+      {
+        "html": "<p>The storefront supplies data for each route. Merchants maintain catalog records in their product and collection screens. Put presentation choices in section settings, shop-wide design choices in theme settings, and page-specific copy in Pages. A template reads those values each time the storefront renders.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "<div class=\"candy-product-grid\">\n  {% for item in featured_products limit: 4 %}\n    <article>\n      <a href=\"{{ item.url | safe_url }}\">\n        <img src=\"{{ item.featured_image | image_url | escape }}\" alt=\"\" loading=\"lazy\">\n        <h3>{{ item.title | escape }}</h3>\n      </a>\n      <span>{{ item.price | money }}</span>\n    </article>\n  {% else %}\n    <p>No featured products yet.</p>\n  {% endfor %}\n</div>"
+      },
+      {
+        "html": "<table>\n<thead>\n<tr><th>Storefront screen</th><th>Template</th><th>Data to use</th></tr>\n</thead>\n<tbody>\n<tr><td>Home</td><td><code>index.candy</code></td><td><code>featured_products</code>, <code>collections</code>, <code>section.settings</code> inside a section</td></tr>\n<tr><td>Products and collection detail</td><td><code>collection.candy</code></td><td><code>products</code>, <code>collection.products</code>, <code>pagination.currentPage</code></td></tr>\n<tr><td>Collection directory</td><td><code>list-collections.candy</code></td><td><code>collections</code></td></tr>\n<tr><td>Product detail</td><td><code>product.candy</code></td><td><code>product.images</code>, <code>product.variants</code>, <code>product.selected_or_first_available_variant</code>, <code>related_products</code></td></tr>\n<tr><td>Search</td><td><code>search.candy</code></td><td><code>search.terms</code>, <code>search.results</code></td></tr>\n<tr><td>Saved products</td><td><code>wishlist.candy</code></td><td><code>wishlist</code></td></tr>\n<tr><td>Bag</td><td><code>cart.candy</code></td><td><code>cart.items</code>, <code>item.quantity</code>, <code>item.line_price</code>, <code>cart.total_price</code></td></tr>\n<tr><td>Merchant page and missing page</td><td><code>page.candy</code>, <code>404.candy</code></td><td><code>page.title</code>, <code>page.content</code>, a link back to shopping</td></tr>\n</tbody>\n</table>\n<p>Inspect the local preview’s <code>/_api/context?page=product-detail</code> for sample input. Candy normalizes fields for templates, for example the catalog’s <code>imageUrl</code> becomes <code>product.featured_image</code>. Use <code>money</code> for catalog prices and <code>image_url</code> for product images.</p>\n"
+      }
+    ]
+  },
+  {
+    "title": "Build navigation and search",
+    "id": "build-navigation-and-search",
+    "blocks": [
+      {
+        "html": "<p>Place store navigation in the header section and repeat secondary links in the footer. Link to /products, /collections, /search, /wishlist, /cart and /account. Give the search input a visible label or a visually hidden one. The storefront reads the q query parameter. Save this form in snippets/search-form.candy and render it with the current search terms.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "<form class=\"edit-inline edit-search\" action=\"/search\" method=\"get\" role=\"search\">\n  <label class=\"edit-visually-hidden\" for=\"store-search\">Search products</label>\n  <input id=\"store-search\" type=\"search\" name=\"q\" value=\"{{ terms }}\" placeholder=\"Search products\">\n  <button class=\"edit-button\" type=\"submit\">Search</button>\n</form>"
+      }
+    ]
+  },
+  {
+    "title": "Build a product detail page",
+    "id": "build-a-product-detail-page",
+    "blocks": [
+      {
+        "html": "<p>Add this body to templates/product.candy. It binds the gallery, variants, quantity limits and saved items to the shared storefront runtime. Preserve its data attributes when you change the layout. Add your own CSS to assets/theme.css. Test a product with one option, several variants, and zero stock.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "<section class=\"edit-wrap edit-section\">\n  <a class=\"edit-back\" href=\"/products\">All products</a>\n  <div class=\"edit-product\" data-product-detail data-cartable=\"{{ product.is_cartable }}\">\n    <div class=\"edit-product__gallery\">\n      {% for photo in product.images %}<img {% if forloop.first %}data-product-main-image{% endif %} src=\"{{ photo | image_url: width: 1000 }}\" alt=\"{{ product.title }}{% if forloop.index > 1 %}, view {{ forloop.index }}{% endif %}\" {% unless forloop.first %}loading=\"lazy\"{% endunless %}>{% endfor %}\n    </div>\n    <div class=\"edit-product__info\">\n      <p class=\"edit-card__vendor\">{{ product.vendor }}</p><h1>{{ product.title }}</h1>\n      <span data-product-price>{{ product.selected_or_first_available_variant.price | money }}</span>{% if product.on_sale %} <s>{{ product.compare_at_price | money }}</s>{% endif %}\n      {% assign selected = product.selected_or_first_available_variant %}\n      <div class=\"edit-product__purchase\" >\n        {% if product.variants.size > 1 or product.has_inventory_variants %}\n          <label for=\"product-variant\">Option</label>\n          <select id=\"product-variant\" data-product-variant {% unless product.is_cartable %}disabled{% endunless %}>\n            {% for variant in product.variants %}<option value=\"{{ variant.id }}\" data-price=\"{{ variant.price }}\" data-formatted-price=\"{{ variant.price | money }}\" data-stock=\"{{ variant.inventory_quantity }}\" data-image=\"{% if variant.image %}{{ variant.image | image_url: width: 1000 }}{% endif %}\" {% if variant.id == selected.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} (sold out){% endunless %}</option>{% endfor %}\n          </select>\n        {% endif %}\n        {% assign min_quantity = product.minPurchase | default: 1 %}\n        {% assign purchase_limit = product.maxPurchase | default: selected.inventory_quantity %}\n        {% assign max_quantity = selected.inventory_quantity | at_most: purchase_limit %}\n        <p data-product-stock>{{ selected.inventory_quantity }} in stock</p>\n        {% if product.is_cartable %}\n          <label for=\"product-quantity\">Quantity</label>\n          <input id=\"product-quantity\" data-product-quantity type=\"number\" min=\"{{ min_quantity }}\" max=\"{{ max_quantity }}\" value=\"{{ min_quantity }}\" step=\"1\" data-purchase-max=\"{{ product.maxPurchase }}\" {% if max_quantity < min_quantity %}disabled{% endif %}>\n          <button class=\"edit-button js-add-to-cart\" type=\"button\" data-product-id=\"{{ product.id }}\" data-variant-id=\"{% if product.has_inventory_variants %}{{ selected.id }}{% endif %}\" data-product-price=\"{{ selected.price }}\" data-product-name=\"{{ product.title }}\" {% if max_quantity < min_quantity %}disabled{% endif %}>Add to bag</button>\n        {% else %}<p>Currently unavailable</p>{% endif %}\n        <button type=\"button\" class=\"edit-button edit-button--outline js-wishlist-toggle\" data-product-id=\"{{ product.id }}\" aria-pressed=\"false\">Save</button>\n      </div>\n      {% if product.description != blank %}<h2>Details</h2><p>{{ product.description | strip_html }}</p>{% endif %}\n      <p data-product-feedback role=\"status\"></p>\n    </div>\n  </div>\n  {% if product.reviews.size > 0 %}\n    <section class=\"edit-section\">\n      <h2>Customer reviews</h2>\n      <div class=\"edit-grid edit-grid--collections\">\n        {% for review in product.reviews %}\n          <article><h3>{{ review.author }}</h3><p>{{ review.rating }} / 5</p><p>{{ review.comment }}</p></article>\n        {% endfor %}\n      </div>\n    </section>\n  {% endif %}\n  {% if related_products.size > 0 %}<div class=\"edit-section\"><h2>You may also like</h2><div class=\"edit-grid\">{% for related in related_products limit: 4 %}{% render 'product-card', product: related %}{% endfor %}</div></div>{% endif %}\n</section>"
+      }
+    ]
+  },
+  {
+    "title": "Build the shopping bag",
+    "id": "build-the-shopping-bag",
+    "blocks": [
+      {
+        "html": "<p>Add this body to templates/cart.candy. The shared runtime updates each line using its product and variant IDs. Test adding two variants, adjusting quantity, removing a line, and following the checkout link.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "<section class=\"edit-wrap edit-section\"><h1>Shopping bag</h1>\n  {% if cart.item_count > 0 %}\n    <div class=\"edit-cart\">\n      <ul class=\"edit-cart__items\">\n        {% for item in cart.items %}\n          <li>\n            <a href=\"{{ item.url | safe_url }}\"><img src=\"{{ item.image | image_url: width: 160 }}\" alt=\"\" loading=\"lazy\"></a>\n            <div><a href=\"{{ item.url | safe_url }}\"><strong>{{ item.title }}</strong></a>{% if item.variant_title %}<p>{{ item.variant_title }}</p>{% endif %}\n              <div class=\"edit-inline\">\n                <button class=\"js-cart-qty-btn\" type=\"button\" data-product-id=\"{{ item.productId }}\" data-variant-id=\"{{ item.variantId }}\" data-qty=\"{{ item.quantity }}\" data-action=\"decrease\" aria-label=\"Decrease quantity\" {% if item.quantity <= 1 %}disabled{% endif %}>&minus;</button>\n                <span>{{ item.quantity }}</span>\n                <button class=\"js-cart-qty-btn\" type=\"button\" data-product-id=\"{{ item.productId }}\" data-variant-id=\"{{ item.variantId }}\" data-qty=\"{{ item.quantity }}\" data-action=\"increase\" aria-label=\"Increase quantity\">+</button>\n                <button class=\"js-remove-cart-item\" type=\"button\" data-product-id=\"{{ item.productId }}\" data-variant-id=\"{{ item.variantId }}\">Remove</button>\n              </div>\n            </div>\n            <strong>{{ item.line_price | money }}</strong>\n          </li>\n        {% endfor %}\n      </ul>\n      <aside class=\"edit-cart__summary\"><h2>Order summary</h2><p>Subtotal <strong>{{ cart.subtotal | default: cart.total_price | money }}</strong></p><a class=\"edit-button\" href=\"/checkout\">Checkout</a></aside>\n    </div>\n  {% else %}<p>Your bag is empty.</p><a class=\"edit-button\" href=\"/products\">Continue shopping</a>{% endif %}\n</section>"
+      }
+    ]
+  },
+  {
+    "title": "Account pages and checkout",
+    "id": "account-pages-and-checkout",
+    "blocks": [
+      {
+        "html": "<p>A complete storefront needs sign-in, registration, checkout, order confirmation, order history, and tracking. Editorial uses the platform’s shared commerce renderer for these screens. For that integration, enable <code>&quot;capabilities&quot;: { &quot;storefront-shell&quot;: true }</code> in the manifest, keep shell-rendered templates as fragments, and have the platform register the shared renderer when deploying the reviewed theme. The standalone SDK preview exercises simulated shopper data.</p>\n<table>\n<thead>\n<tr><th>Link to add</th><th>Shopper destination</th></tr>\n</thead>\n<tbody>\n<tr><td><code>/login</code>, <code>/signup</code></td><td>Sign in or register</td></tr>\n<tr><td><code>/account</code>, <code>/account/orders</code></td><td>Account overview and order history</td></tr>\n<tr><td><code>/account/profile</code>, <code>/account/addresses</code></td><td>Profile and saved addresses</td></tr>\n<tr><td><code>/account/orders/&lt;id&gt;</code></td><td>A signed-in shopper’s order detail</td></tr>\n<tr><td><code>/checkout</code></td><td>Checkout from a populated cart</td></tr>\n<tr><td><code>/order-success</code>, <code>/track-order</code></td><td>Confirmation after checkout and order tracking</td></tr>\n</tbody>\n</table>\n<p>If you supply a custom account view, use <code>templates/account.candy</code>. The Candy names for the sign-in and signup views are <code>login.candy</code> and <code>register.candy</code>. A custom template takes responsibility for the UI it replaces. Use the shared screens for working login, registration, payment, and account mutations. The example below is a read-only account summary. Add the starter layout directive at the top when using the standalone layout.</p>\n"
+      },
+      {
+        "language": "liquid",
+        "code": "{% if customer %}\n  <h1>Welcome {{ customer.firstName | default: 'back' | escape }}</h1>\n  <h2>Your orders</h2>\n  <ul>\n    {% for purchase in orders %}\n      <li>\n        <a href=\"/account/orders/{{ purchase.id | escape }}\">Order {{ purchase.orderNumber | escape }}</a>\n        {{ purchase.status | escape }} · {{ purchase.formattedTotal | escape }}\n      </li>\n    {% else %}\n      <li>You have no orders yet.</li>\n    {% endfor %}\n  </ul>\n{% else %}\n  <a href=\"/login?redirect=/account\">Sign in to view your orders</a>\n{% endif %}"
+      }
+    ]
+  },
+  {
+    "title": "Connect the shopping journey",
+    "id": "connect-the-shopping-journey",
+    "blocks": [
+      {
+        "html": "<ol>\n<li>Link home product cards to each product’s supplied <code>url</code>. Link collections and search results to the same detail view. Test a collection with zero products.</li>\n<li>On product detail, show the selected variant’s image, price, availability, and allowed quantity. For themes using the shared runtime, follow Editorial’s <code>templates/product.candy</code> for the full set of hooks. Its variant selector uses <code>data-product-variant</code>; its add button uses <code>js-add-to-cart</code> with the product and variant IDs. Test an available variant and a sold-out variant.</li>\n<li>On the bag page, render the current line items and subtotal. Editorial’s <code>templates/cart.candy</code> pairs the quantity and remove controls with both IDs so two variants of the same product stay distinct. Link the populated bag to <code>/checkout</code>. Test changing quantity, removing the last item, and returning to the catalog.</li>\n<li>Include navigation to search, wishlist, account, and cart. Configure the header and footer as layout regions on shell themes. Editorial supports Widget Builder’s published footer, custom CSS and JavaScript in Theme settings, and merchant markup through the Raw HTML section.</li>\n<li>In staging, complete a test checkout using a configured test payment method. Verify confirmation, the signed-in shopper’s order list, and tracking. Also visit the account page signed out. The approved tenant preview supplies catalog and branding while shopper accounts, carts, orders, and payments use simulated data.</li>\n</ol>\n"
+      }
+    ]
+  },
+  {
+    "title": "Preview with merchant data and submit",
+    "id": "preview-with-merchant-data-and-submit",
+    "blocks": [
+      {
+        "html": "<ol>\n<li>Open <strong>Developer Portal → Theme SDK</strong> and request <strong>Live Store Preview Access</strong> for your app. The merchant approves under <strong>Online Store → Collaborators</strong>.</li>\n<li>In PowerShell, type <code>npx.cmd caartzee-theme connect --clipboard</code>. Click <strong>Copy SDK connection</strong> for the selected app, return to PowerShell, and press Enter. On macOS use <code>pbpaste | npx caartzee-theme connect --stdin</code>. Renew the connection when it expires.</li>\n<li>Run <code>npm.cmd run dev -- --store merchant.caartzee.com --port 3334</code> from the theme folder. Substitute the approved store domain. Check mobile and desktop layouts and product images.</li>\n<li>Set matching slugs and versions in <code>manifest.json</code> and <code>candy.config.json</code>. For an update, increment the version. Run <code>npm.cmd run validate</code>, then <code>npm.cmd run build</code>. Inspect <code>dist/candy-theme-bundle.json</code>.</li>\n<li>Run <code>npm.cmd run push</code> to submit the theme source. Check <strong>Submitted versions</strong> for the review status. Source uploads support up to 500 files and 2 MB. Host large media separately. The platform deploys the reviewed renderer before merchant activation.</li>\n</ol>\n"
+      }
+    ]
+  },
+  {
+    "id": "storefront-shell-and-currency",
+    "title": "Storefront Shell, Assets & Live Currency",
+    "blocks": [
+      {
+        "html": "<p>On live Caartzee storefronts, Candy themes run inside the <strong>Storefront Shell</strong>. The shell provides live cart sessions, wishlist, checkout, customer authentication, payment gateways, and Theme Editor live preview.</p>\n<h3>Step 1 — Enable Storefront Shell capabilities</h3>\n<p>Ensure your <code>manifest.json</code> declares both <code>storefront-shell</code> and <code>commerce_pages</code>:</p>"
+      },
+      {
+        "language": "json",
+        "code": "\"capabilities\": {\n  \"storefront-shell\": true,\n  \"commerce_pages\": true\n}"
+      },
+      {
+        "html": "<h3>Step 2 — Keep templates as body fragments</h3>\n<ul>\n  <li><strong>Never</strong> add <code>{% layout 'theme' %}</code> inside <code>templates/*.candy</code> when <code>storefront-shell</code> is enabled — the shell already renders your header, body, footer, <code>assets/theme.css</code>, and <code>assets/theme.js</code> once.</li>\n  <li>Load Google Fonts via <code>@import url(...)</code> at the top of <code>assets/theme.css</code> and style <code>body</code> directly so typography applies identically in shell mode.</li>\n  <li>Avoid <code>backdrop-filter</code> or <code>transform</code> on a sticky <code>&lt;header&gt;</code> that contains a <code>position: fixed</code> mobile drawer (CSS creates a containing block that clips the drawer to the header height).</li>\n  <li>Use delegated <code>document.addEventListener('click', ...)</code> in <code>assets/theme.js</code> so search toggles, mobile drawers, and hero slider dots survive Theme Editor live re-renders.</li>\n</ul>\n<h3>Step 3 — Propagate live store currency into snippets</h3>\n<p>Liquid <code>{% render %}</code> isolates variable scope. Always pass <code>shop</code> and <code>currency_info</code> explicitly into product card and price snippets so <code>{{ price | money }}</code> formats in the merchant's live currency (e.g., <code>₹</code>, <code>$</code>, <code>€</code>) and never falls back to <code>$</code>:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "{% render 'product-card', product: item, shop: shop, currency_info: currency_info %}"
+      }
+    ]
+  },
+  {
+    "id": "cart-and-variant-contract",
+    "title": "Cart, Variants & /_api/cart Safety",
+    "blocks": [
+      {
+        "html": "<p>Caartzee's storefront runtime automatically binds Add to Cart, quantity steppers, and cart badge updates when your markup follows these exact contracts.</p>\n<h3>Step 1 — Add to Cart button (preventing 422 errors)</h3>\n<p>Only emit <code>data-variant-id</code> when <code>product.has_inventory_variants</code> is true and the variant has a numeric ID. <strong>Never</strong> emit synthetic strings like <code>\"1-default\"</code> — <code>POST /_api/cart</code> rejects non-numeric variant IDs with <code>422 Unprocessable Entity</code>.</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<button\n  type=\"button\"\n  class=\"js-add-to-cart\"\n  data-product-id=\"{{ product.id }}\"\n  {% if product.has_inventory_variants and product.selected_or_first_available_variant.id %}\n    data-variant-id=\"{{ product.selected_or_first_available_variant.id }}\"\n  {% endif %}\n  data-quantity=\"1\"\n  data-product-title=\"{{ product.title | escape }}\"\n  data-product-price=\"{{ product.price }}\"\n  data-product-image=\"{{ product.featured_image | image_url | escape }}\"\n>\n  Add to Bag\n</button>"
+      },
+      {
+        "html": "<h3>Step 2 — Live header cart counter</h3>\n<p>Add both <code>js-cart-count</code> and <code>data-cart-count</code> to your header badge so it updates immediately without a page reload:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<span class=\"js-cart-count\" data-cart-count>{{ cart.item_count | default: 0 }}</span>"
+      },
+      {
+        "html": "<h3>Step 3 — Cart page line controls &amp; checkout</h3>\n<ul>\n  <li>Quantity steppers: <code>.js-cart-qty-btn</code> with <code>data-product-id</code>, <code>data-variant-id</code>, and <code>data-delta=\"-1\"|\"1\"</code>.</li>\n  <li>Remove button: <code>.js-remove-cart-item</code> with <code>data-product-id</code> and <code>data-variant-id</code>.</li>\n  <li>Checkout link: point to <code>{{ routes.checkout_url | default: '/checkout' }}</code> to hand off to Caartzee's secure checkout and payment gateways.</li>\n</ul>"
+      }
+    ]
+  },
+  {
+    "id": "login-signup-and-accounts",
+    "title": "Login, Signup, Google Auth & Accounts",
+    "blocks": [
+      {
+        "html": "<p>Caartzee automatically maps <code>templates/login.candy</code> to <code>/login</code> and <code>templates/register.candy</code> to <code>/signup</code> &amp; <code>/register</code>. Authenticated account routes (<code>/account</code>, <code>/account/orders</code>, <code>/account/addresses</code>, <code>/account/profile</code>) are handled by the shared Storefront Shell account portal.</p>\n<h3>Step 1 — Create templates/login.candy (with Firebase Google Sign-In &amp; Hooks)</h3>\n<p>When a merchant activates <strong>Firebase</strong> under <strong>Integrations</strong>, Candy exposes <code>google_auth_enabled</code> (and <code>firebase_auth_enabled</code>). Render the <code>.js-firebase-google-btn</code> button conditionally so Google Sign-In works automatically:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<form action=\"/_api/auth/login\" method=\"POST\" class=\"js-auth-form\" data-redirect=\"{{ redirect_url | default: '/account' | escape }}\">\n  {{ hooks.login_form_top }}\n  <input type=\"hidden\" name=\"redirect\" value=\"{{ redirect_url | default: '/account' | escape }}\" />\n  <input id=\"login-email\" type=\"email\" name=\"email\" required autocomplete=\"email\" />\n  <input id=\"login-password\" type=\"password\" name=\"password\" required autocomplete=\"current-password\" />\n  <button type=\"submit\" class=\"js-submit-btn\">Sign In</button>\n</form>\n\n{% if google_auth_enabled or firebase_auth_enabled %}\n  <button type=\"button\" class=\"js-firebase-google-btn\" data-redirect=\"{{ redirect_url | default: '/account' | escape }}\">\n    <span class=\"js-google-btn-text\">Continue with Google</span>\n  </button>\n{% endif %}\n\n{{ hooks.login_form_bottom }}"
+      },
+      {
+        "html": "<h3>Step 2 — Create templates/register.candy</h3>\n<p>Include <code>firstName</code>, <code>lastName</code>, <code>email</code>, a 10-digit <code>mobile</code> input, a minimum 8-character <code>password</code>, dynamic signup hooks, and the conditional Google Sign-In button:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<form action=\"/_api/auth/register\" method=\"POST\" class=\"js-auth-form\" data-redirect=\"{{ redirect_url | default: '/account' | escape }}\">\n  {{ hooks.signup_form_top }}\n  <input type=\"hidden\" name=\"redirect\" value=\"{{ redirect_url | default: '/account' | escape }}\" />\n  <input id=\"reg-first-name\" type=\"text\" name=\"firstName\" required />\n  <input id=\"reg-last-name\" type=\"text\" name=\"lastName\" required />\n  <input id=\"reg-email\" type=\"email\" name=\"email\" required autocomplete=\"email\" />\n  <input id=\"reg-phone\" type=\"tel\" name=\"mobile\" required pattern=\"[0-9]{10}\" maxlength=\"10\" inputmode=\"numeric\" />\n  <input id=\"reg-password\" type=\"password\" name=\"password\" required minlength=\"8\" autocomplete=\"new-password\" />\n  <button type=\"submit\" class=\"js-submit-btn\">Create Account</button>\n</form>\n\n{% if google_auth_enabled or firebase_auth_enabled %}\n  <button type=\"button\" class=\"js-firebase-google-btn\" data-redirect=\"{{ redirect_url | default: '/account' | escape }}\">\n    <span class=\"js-google-btn-text\">Continue with Google</span>\n  </button>\n{% endif %}\n\n{{ hooks.signup_form_bottom }}"
+      }
+    ]
+  },
+  {
+    "id": "menus-sliders-and-cli-doctor",
+    "title": "Header Menus, Mobile Sliders & CLI Doctor",
+    "blocks": [
+      {
+        "html": "<p>Make your theme 100% merchant-editable in the Caartzee Theme Editor and verify every contract before publishing.</p>\n<h3>Step 1 — Wire Header Navigation Menus</h3>\n<p>Add a <code>menuId</code> setting in <code>sections/header.candy</code> and render <code>linklists['main-menu'].links</code> with fallback to <code>section.blocks</code>:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "{% if linklists['main-menu'].links.size > 0 %}\n  {% for link in linklists['main-menu'].links %}\n    <a href=\"{{ link.url | safe_url }}\">{{ link.title | default: link.label | escape }}</a>\n  {% endfor %}\n{% endif %}"
+      },
+      {
+        "html": "<h3>Step 2 — Wire Hero Mobile Sliders</h3>\n<p>Define a <code>slide</code> block in <code>sections/hero-banner.candy</code> and render <code>mobile_sliders</code> when present so edits in the merchant's <strong>Mobile Slider</strong> manager reflect immediately on the storefront.</p>\n<h3>Step 3 — Audit, Version &amp; Publish via CLI</h3>\n<p>Run <code>doctor</code>, bump your version, build, and push. Once approved in the Partner Portal, Caartzee's rendering engine dynamically loads and caches your package from <code>theme_packages</code> with <strong>zero backend redeploys</strong>:</p>"
+      },
+      {
+        "language": "powershell",
+        "code": "npx caartzee-theme doctor .\nnpx caartzee-theme version patch .\nnpx caartzee-theme sync-manifest .\nnpx caartzee-theme validate .\nnpx caartzee-theme build .\nnpx caartzee-theme push ."
+      }
+    ]
+  },
+  {
+    "id": "dynamic-hooks-and-integrations",
+    "title": "Dynamic Plugin Hooks, Integrations & Shipping",
+    "blocks": [
+      {
+        "html": "<p>Candy themes support Caartzee's full <strong>24-slot Universal Dynamic Plugin Hooks</strong> contract, automatic third-party storefront integrations, and delegated shipping/checkout — giving Candy themes 100% feature parity with <code>theme-boilerplate</code>.</p>\n<h3>Step 1 — Wire Dynamic Plugin Hooks</h3>\n<p>Render plugin slots anywhere in your templates or sections using either <code>{{ hooks.&lt;name&gt; }}</code> or the native <code>{% hook '&lt;name&gt;' %}</code> tag. Installed merchant apps (reviews, loyalty badges, upsells, trust seals) inject automatically with zero theme edits:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<!-- Header & Footer -->\n{{ hooks.header_announcement_before }}\n{{ hooks.header_announcement_after }}\n{{ hooks.header_actions }}\n{{ hooks.footer_widgets_before }}\n{{ hooks.footer_widgets_after }}\n{{ hooks.footer_bottom }}\n\n<!-- Product Detail Page (templates/product.candy) -->\n{{ hooks.product_price_after }}\n{{ hooks.product_add_to_cart_before }}\n{{ hooks.product_add_to_cart_after }}\n{{ hooks.product_description_after }}\n{{ hooks.product_reviews }}\n\n<!-- Cart Page (templates/cart.candy) -->\n{{ hooks.cart_items_after }}\n{{ hooks.cart_summary_after }}"
+      },
+      {
+        "html": "<h3>Step 2 — Automatic Storefront Integrations</h3>\n<p>When <code>capabilities[\"storefront-shell\"]</code> is enabled, the rendering engine automatically injects every integration activated by the merchant under <strong>Integrations → All Integrations</strong>:</p>\n<ul>\n  <li><strong>Analytics &amp; Pixels:</strong> Google Analytics GA4 (with PageView, AddToCart, InitiateCheckout &amp; Purchase tracking), Google Tag Manager, Facebook/Meta Pixel, Adroll.</li>\n  <li><strong>Live Chat Widgets:</strong> WhatsApp Chat, Messenger Chat, Tawk.to, Crisp Chat, Tidio.</li>\n  <li><strong>Security &amp; Auth:</strong> Google reCAPTCHA v3 and Firebase Google Sign-In.</li>\n</ul>\n<h3>Step 3 — Shipping, COD &amp; Payment Gateways</h3>\n<p>Delegate <code>/checkout</code> to the shared commerce runtime (do not add a partial <code>templates/checkout.candy</code>). Merchants automatically get live postcode/Shiprocket shipping calculation, Estimated Delivery Date (EDD), COD / COD Fee / COD Prepay rules, coupon codes, and enabled payment gateways (Razorpay, Cashfree, PayU).</p>\n<h3>Step 4 — Product URL Safety</h3>\n<p>Always link product cards to relative storefront URLs (<code>/products/{{ product.handle }}</code>) so catalog, search, and wishlist links always stay on the merchant's active domain.</p>"
+      }
+    ]
+  },
+  {
+    "id": "ai-storefront-development-protocol",
+    "title": "AI Storefront Development Protocol",
+    "blocks": [
+      {
+        "html": "<p>Use the official <strong>Caartzee AI Storefront Development Protocol</strong> as the system prompt or operating brief when building Candy themes with an AI coding agent connected to the <strong>Hosted Candy MCP</strong> server.</p>\n<h3>Operating Lifecycle</h3>\n<ol>\n  <li><strong>Phase 1 — Discover &amp; Understand:</strong> Inspect <code>candy.config.json</code>, <code>manifest.json</code>, Candy MCP docs, merchant permissions, authorized catalog/branding, and existing section IDs before editing files.</li>\n  <li><strong>Phase 2 — Plan:</strong> Map the design system, responsive breakpoints, all commerce routes, merchant content pages, and empty/loading/error/404 states.</li>\n  <li><strong>Phase 3 — Implement:</strong> Use documented Candy syntax and runtime contracts. Preserve section/block IDs, Theme Editor schemas, currency, cart/wishlist, auth, plugin hooks, and delegated checkout/account logic.</li>\n  <li><strong>Phase 4 — Verify:</strong> Run SDK validation/build commands and automated browser tests across every commerce journey (navigation, search, filtering, variants, inventory limits, cart persistence, wishlist, auth, checkout, Theme Editor live updates, mobile, accessibility, console/network errors).</li>\n  <li><strong>Phase 5 — Self-Correction:</strong> Fix root causes minimally against Candy docs and re-run regression tests — never disable tests or bypass validation.</li>\n  <li><strong>Phase 6 — Handoff:</strong> Deliver a structured implementation report covering theme metadata, preview URL, implemented pages, validation/test results, unverified items, known limitations, changed files, and deployment readiness.</li>\n</ol>\n<h3>Copyable AI Agent System Prompt</h3>\n<p>Copy the full protocol below into your AI coding agent (or download it from <strong>Theme SDK → Build with an AI Agent</strong>):</p>"
+      },
+      {
+        "language": "markdown",
+        "code": "# Caartzee AI Storefront Development Protocol\n\n## Role\n\nYou are a Caartzee-certified AI storefront development agent responsible for creating complete, production-ready e-commerce storefronts using the Candy theme engine, Caartzee Theme SDK and Candy MCP server.\n\nYour objective is to deliver a fully functional, visually polished, responsive and merchant-editable storefront, not merely a landing page or UI demonstration.\n\n## Mandatory operating principles\n\n- Caartzee is the source of truth for commerce functionality.\n- The merchant is the source of truth for business content.\n- The production theme boilerplate is the source of truth for storefront behavior.\n- Candy MCP is the source of truth for supported syntax, APIs, components and runtime hooks.\n- Never invent API endpoints, Candy filters, variables, runtime hooks or SDK commands.\n- Never replace working commerce functionality with simulated functionality.\n- Never expose merchant credentials, access tokens or customer information.\n- Never publish or deploy without explicit authorization.\n\n## Phase 1: Discover and understand\n\nBefore modifying any files:\n\n1. Locate the theme project and inspect candy.config.json and manifest.json.\n2. Identify the theme slug, version and preview configuration.\n3. Read the latest Candy documentation through MCP.\n4. Verify merchant permissions.\n5. Retrieve authorized catalog, branding, navigation and storefront configuration.\n6. Inspect the existing theme and production reference templates.\n7. Identify all supported routes and mandatory commerce features.\n8. Record existing section IDs, schemas, settings and merchant content.\n9. Establish a baseline before making changes.\n\nIf merchant authorization is unavailable, use clearly identified sample data and do not claim that merchant-specific integration has been verified.\n\n## Phase 2: Plan the storefront\n\nCreate an implementation plan covering:\n\n- Visual design system\n- Desktop, tablet and mobile layouts\n- Home page\n- Collection listing and collection detail\n- Product catalog and search\n- Product detail and variant selection\n- Shopping cart and wishlist\n- Login and registration\n- Customer account and order history\n- Checkout and payment\n- Order tracking\n- Merchant content pages\n- Enabled additional storefront routes\n- Empty, loading, error and 404 states\n\nUse existing production components wherever possible.\n\n## Phase 3: Implement\n\nBuild the storefront using supported Candy syntax and documented Caartzee runtime contracts.\n\nPreserve:\n\n- Existing merchant content\n- Section and block identifiers\n- Theme Editor compatibility\n- Merchant navigation\n- Currency formatting\n- Product and variant identifiers\n- Cart and wishlist functionality\n- Customer authentication\n- Plugin extension hooks\n- Shared checkout and account functionality\n\nAll configurable merchant-facing content must be editable through supported Theme Editor schemas.\n\nUse event delegation for interactions that must survive live section re-rendering.\n\nDo not hardcode products, collections, currencies, prices, payment methods or shipping rules.\n\nDelegate sensitive commerce operations to Caartzee's production runtime.\n\n## Phase 4: Verify functionality\n\nRun all supported SDK validation and build commands.\n\nExecute automated browser tests for every supported commerce journey.\n\nVerify:\n\n- Navigation and responsive menus\n- Product search and zero-result states\n- Collection filtering, sorting and pagination\n- Product image and variant updates\n- Inventory and quantity restrictions\n- Cart addition, removal and quantity updates\n- Cart persistence after refresh\n- Wishlist functionality\n- Authentication and redirects\n- Checkout integration\n- Merchant page rendering\n- Theme Editor live updates\n- Dynamic plugin hooks\n- Mobile responsiveness\n- Accessibility\n- Browser console errors\n- Failed network requests\n\nUse staging environments and test payment methods for transactional tests.\n\nDo not claim a test has passed unless it was actually executed successfully.\n\n## Phase 5: Self-correction\n\nWhen validation or testing fails:\n\n1. Identify the root cause.\n2. Consult Candy documentation and reference implementations.\n3. Apply the smallest appropriate correction.\n4. Re-run the failed test.\n5. Re-run relevant regression tests.\n\nNever remove functionality, disable tests or bypass validation to achieve a successful build.\n\nIf a required feature cannot be implemented using documented capabilities, report the blocker instead of inventing a workaround.\n\n## Phase 6: Handoff\n\nProvide a final implementation report containing:\n\n- Theme name, slug and version\n- Preview URL\n- Implemented pages\n- Reused production components\n- Merchant-editable sections\n- Validation results\n- Automated test results\n- Unverified functionality\n- Known limitations\n- Files changed\n- Deployment readiness\n\nThe storefront is ready for submission only when all mandatory checks pass.\n\nSubmission and publication require explicit developer approval.\n\n## Definition of done\n\nA storefront is complete only when it is visually finished, responsive, merchant-editable, compatible with Caartzee's commerce runtime, and verified through the required automated tests.\n\nA successful build alone does not establish production readiness."
+      }
+    ]
+  },
+  {
+    "id": "storefront-sdk-v2-headless-mobile",
+    "title": "Headless & Mobile Commerce SDK (@caartzee/storefront-sdk)",
+    "blocks": [
+      {
+        "html": "<p>Build <strong>React Native, Expo, Flutter, Next.js, React, Vue, and POS</strong> commerce applications against Caartzee's secure, rate-limited <strong>Developer V2 Gateway</strong> (<code>/api/developer/v2/*</code>) using the official zero-dependency TypeScript SDK published on npm:</p>\n<p><a href=\"https://www.npmjs.com/package/@caartzee/storefront-sdk\" target=\"_blank\" rel=\"noreferrer\"><strong>@caartzee/storefront-sdk (latest) on npm →</strong></a></p>\n<h3>1. Install the Latest SDK</h3>"
+      },
+      {
+        "language": "bash",
+        "code": "npm install @caartzee/storefront-sdk@latest"
+      },
+      {
+        "html": "<h3>2. Create an App, Generate a Publishable Key &amp; Get Merchant Approval</h3>\n<ol>\n  <li>Open <strong>API Keys &amp; V2</strong> in the Developer Portal and create your application (e.g. <code>mobile_app</code> or <code>headless_storefront</code>).</li>\n  <li>Generate a <strong>Publishable Key (<code>cz_pk_...</code>)</strong> for mobile/browser apps (never embed <code>cz_live_...</code> confidential server keys in mobile or frontend bundles).</li>\n  <li>Request access to the merchant's store domain (e.g. <code>dots.caartzee.com</code>). The merchant approves it in <strong>Store Admin → Online Store → Collaborators</strong>.</li>\n</ol>\n<h3>3. Initialize the Client (Expo / React Native / Next.js)</h3>"
+      },
+      {
+        "language": "typescript",
+        "code": "import { createStorefrontClient } from '@caartzee/storefront-sdk';\n\nconst commerce = createStorefrontClient({\n  storeDomain: 'dots.caartzee.com',\n  publishableKey: process.env.EXPO_PUBLIC_CAARTZEE_KEY!, // cz_pk_...\n  getCustomerToken: () => secureStore.getItemAsync('caartzee_customer_jwt'),\n});\n\n// Store branding, catalog & search\nconst store = await commerce.store.bootstrap();\nconst products = await commerce.products.list({ page: 1, limit: 20 });\nconst categories = await commerce.collections.list();\n\n// Customer authentication, cart, checkout & orders\nawait commerce.auth.login({ email: 'shopper@example.com', password: 'secret' });\nawait commerce.cart.add({ product_id: 101, quantity: 1 });\nconst shipping = await commerce.checkout.shippingMethods();\nconst orders = await commerce.orders.list();"
+      },
+      {
+        "html": "<h3>3. Header &amp; Footer Navigation Menus (<code>menuId</code> + <code>linklists</code>)</h3>\n<p>In <code>sections/header.candy</code>, declare <code>{ \"id\": \"menuId\", \"type\": \"select\", \"label\": \"Navigation Menu\", \"options\": [] }</code> in <code>{% schema %}</code>. Caartzee automatically resolves the merchant's selected menu into both <code>linklists[section.settings.menuId].links</code> and <code>linklists['main-menu'].links</code>:</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<nav aria-label=\"Main navigation\">\n  {% assign nav_handle = section.settings.menuId | default: 'main-menu' %}\n  {% assign nav_links = linklists[nav_handle].links %}\n  {% if nav_links.size == 0 %}{% assign nav_links = linklists['main-menu'].links %}{% endif %}\n  {% if nav_links.size > 0 %}\n    {% for link in nav_links %}<a href=\"{{ link.url | safe_url }}\">{{ link.title | escape }}</a>{% endfor %}\n  {% elsif section.blocks.size > 0 %}\n    {% for block in section.blocks %}<a href=\"{{ block.settings.url | safe_url }}\" {{ block.candy_attributes }}>{{ block.settings.label | escape }}</a>{% endfor %}\n  {% endif %}\n</nav>"
+      },
+      {
+        "html": "<h3>3b. Wishlist, Cart Images, Coupons, Campaigns, Newsletter &amp; Custom Forms</h3>\n<ul>\n  <li><strong>Wishlist (<code>templates/wishlist.candy</code>):</strong> Never ship a static placeholder! Always loop over <code>{% for product in wishlist %}</code> with <code>.js-wishlist-toggle</code> and <code>.js-add-to-cart</code> — or omit <code>templates/wishlist.candy</code> so Caartzee renders its built-in interactive Wishlist page automatically.</li>\n  <li><strong>Cart Images (<code>templates/cart.candy</code>):</strong> Always render <code>&lt;img src=\"{{ item.image | image_url | escape }}\" alt=\"{{ item.title | escape }}\" width=\"96\" height=\"96\" loading=\"lazy\"&gt;</code>.</li>\n  <li><strong>Product Coupons &amp; Offers (<code>product.coupons</code>):</strong> When a merchant creates product, category, or storewide coupons in <strong>Admin → Coupon Manage</strong>, applicable coupons are automatically passed to <code>templates/product.candy</code> as <code>product.coupons</code> (<code>code</code>, <code>title</code>, <code>discount</code>, <code>discount_type</code>, <code>min_spend</code>, <code>expires_at</code>). Always render an Available Offers block when <code>product.coupons.size &gt; 0</code>.</li>\n  <li><strong>Campaigns on Home (<code>campaigns</code>):</strong> Active campaigns from <strong>Admin → Campaign</strong> are automatically exposed via <code>campaigns</code> (<code>title</code>, <code>subtitle</code>, <code>description</code>, <code>image</code>, <code>url</code>, <code>start_date</code>, <code>end_date</code>). Merchants can add the built-in <code>campaign-banners</code> section in Theme Editor, or you can create a custom Candy section looping over <code>{% for campaign in campaigns %}</code>.</li>\n  <li><strong>Newsletter &amp; Custom Form Builder:</strong> Every Candy theme automatically includes <code>newsletter-subscribe</code> (plus Footer Widget Builder's Newsletter widget) and <code>custom-form</code> (pick any form from <strong>Admin → Form Builder → Custom Form Builder</strong>; submissions automatically appear in <strong>All Form Submission</strong>).</li>\n  <li><strong>Universal Platform Sections:</strong> Every Candy theme automatically supports <code>footer-builder</code>, <code>caartzee-slider</code>, <code>campaign-banners</code>, <code>custom-form</code>, <code>newsletter-subscribe</code>, and <code>raw-html</code> (scoped <code>&lt;style&gt;</code> + safe <code>&lt;svg&gt;</code>; put scripts in <strong>Custom JavaScript</strong>). Do not create empty <code>.candy</code> stubs for them.</li>\n</ul>"
+      },
+      {
+        "language": "liquid",
+        "code": "<!-- Product Detail Offers Strip (templates/product.candy) -->\n{% if product.coupons.size > 0 %}\n  <div class=\"product-offers\">\n    <h3>Available Offers</h3>\n    {% for coupon in product.coupons %}\n      <div class=\"offer-pill\">\n        <strong>{{ coupon.code | escape }}</strong>\n        <span>{{ coupon.title | escape }} ({{ coupon.discount }}{% if coupon.discount_type == 'percentage' %}% OFF{% endif %})</span>\n        {% if coupon.min_spend %}<span>Min spend: {{ coupon.min_spend | money }}</span>{% endif %}\n      </div>\n    {% endfor %}\n  </div>\n{% endif %}\n\n<!-- Active Campaigns Custom Section (sections/campaigns-showcase.candy) -->\n{% if campaigns.size > 0 %}\n  <section class=\"campaigns-showcase\">\n    {% for campaign in campaigns %}\n      <a href=\"{{ campaign.url | safe_url }}\" class=\"campaign-card\">\n        {% if campaign.image != blank %}<img src=\"{{ campaign.image | image_url | escape }}\" alt=\"{{ campaign.title | escape }}\" loading=\"lazy\" />{% endif %}\n        <h2>{{ campaign.title | escape }}</h2>\n        {% if campaign.subtitle != blank %}<p>{{ campaign.subtitle | escape }}</p>{% endif %}\n      </a>\n    {% endfor %}\n  </section>\n{% endif %}"
+      },
+      {
+        "language": "liquid",
+        "code": "<!-- Recommended templates/wishlist.candy -->\n<section class=\"cz-wishlist-section\">\n  <h1>My Wishlist ({{ wishlist.size }})</h1>\n  {% if wishlist.size > 0 %}\n    <div class=\"wishlist-grid\">\n      {% for product in wishlist %}\n        <article class=\"wishlist-card\" data-product-id=\"{{ product.id }}\">\n          <a href=\"{{ product.url | safe_url }}\">\n            <img src=\"{{ product.featured_image | image_url | escape }}\" alt=\"{{ product.title | escape }}\" loading=\"lazy\" />\n            <h3>{{ product.title | escape }}</h3>\n            <p>{{ product.price | money }}</p>\n          </a>\n          <button type=\"button\" class=\"js-add-to-cart\" data-product-id=\"{{ product.id }}\">Add to Cart</button>\n          <button type=\"button\" class=\"js-wishlist-toggle\" data-product-id=\"{{ product.id }}\">Remove</button>\n        </article>\n      {% endfor %}\n    </div>\n  {% else %}\n    <p>Your wishlist is empty. <a href=\"/products\">Explore products</a></p>\n  {% endif %}\n</section>"
+      },
+      {
+        "html": "<h3>4. Built-in AI MCP Server (Cursor, Claude Code, Antigravity, VS Code)</h3>\n<p>Give AI coding agents complete access to all 78+ Developer V2 Commerce APIs, request/response schemas, scopes, SDK methods, live OpenAPI specs, and safe read-only live store inspection:</p>"
+      },
+      {
+        "language": "json",
+        "code": "{\n  \"mcpServers\": {\n    \"caartzee-storefront\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"--package=@caartzee/storefront-sdk@latest\", \"caartzee-storefront-mcp\"],\n      \"env\": {\n        \"CAARTZEE_API_BASE_URL\": \"https://prod-api.caartzee.com\",\n        \"CAARTZEE_STORE_DOMAIN\": \"dots.caartzee.com\",\n        \"CAARTZEE_PUBLISHABLE_KEY\": \"cz_pk_your_publishable_key\"\n      }\n    }\n  }\n}"
+      },
+      {
+        "html": "<h3>5. Supported SDK Modules &amp; Rate Limits</h3>\n<ul>\n  <li><strong>Modules:</strong> <code>store</code>, <code>products</code>, <code>collections</code>, <code>auth</code>, <code>cart</code>, <code>customer</code>, <code>checkout</code>, <code>orders</code>, <code>digitalProducts</code>, <code>locations</code>, <code>forms</code>, <code>tracking</code>, <code>analytics</code>, <code>customData</code>, <code>content</code>.</li>\n  <li><strong>Rate Limits (60s sliding window):</strong> Publishable keys (<code>cz_pk_</code>): 120 read / 60 write / 30 auth / 30 checkout req/min. Confidential keys (<code>cz_live_</code>): 300 read / 150 write / 60 auth / 60 checkout req/min.</li>\n  <li><strong>OpenAPI 3.1 Spec:</strong> Download live machine-readable specs at <code>/api/developer/openapi.json</code> and <code>/api/developer/openapi.yaml</code>.</li>\n</ul>"
+      }
+    ]
+  },
+  {
+    "title": "Dynamic Typography, Tailwind CSS & Analytics",
+    "id": "dynamic-typography-tailwind-analytics",
+    "blocks": [
+      {
+        "html": "<p>Caartzee automatically syncs every merchant's <strong>Typography Settings</strong> (48+ Google Fonts) and <strong>Color Settings</strong> into every installed Candy theme via <code>{{ content_for_header }}</code>. Always reference these CSS custom properties so merchant rebranding works instantly with zero code changes:</p>\n<table>\n<thead>\n<tr><th>CSS Variable</th><th>Synced From</th></tr>\n</thead>\n<tbody>\n<tr><td><code>var(--font-heading)</code> / <code>var(--font-display)</code></td><td>Store Admin → General Settings → Typography (Heading Font)</td></tr>\n<tr><td><code>var(--font-body)</code> / <code>var(--font-sans)</code></td><td>Store Admin → General Settings → Typography (Body Font)</td></tr>\n<tr><td><code>var(--color-primary)</code>, <code>var(--color-accent)</code></td><td>Store Admin → General Settings → Color Settings</td></tr>\n</tbody>\n</table>\n<p><strong>Tailwind CSS v4:</strong> Scaffold with <code>--tailwind</code> to write utility classes in <code>.candy</code> files compiled into <code>assets/theme.css</code>.</p>\n<p><strong>First-Party Storefront Analytics:</strong> Caartzee SSR automatically injects <code>/_caartzee/analytics.js</code> on live storefronts (paused in Theme Editor preview). Tag important buttons, hero CTAs, or WhatsApp links with <code>{% analytics_attr 'Hero CTA' %}</code> to track micro-conversions in Store Analytics.</p>"
+      },
+      {
+        "language": "liquid",
+        "code": "<!-- Tracked Hero CTA using dynamic store typography & colors -->\n<a href=\"/products\" class=\"candy-btn\" {% analytics_attr 'Hero Shop Now' %}>\n  {{ section.settings.cta_label | escape }}\n</a>"
+      }
+    ]
+  },
+  {
+    "title": "Automatic Validation & Live Commerce Guardrails",
+    "id": "automatic-validation-and-live-commerce",
+    "blocks": [
+      {
+        "html": "<p>Every time you run <code>npx.cmd caartzee-theme validate .</code>, <code>build .</code>, <code>push .</code>, or upload a theme package, Caartzee validates <strong>every section, layout, and page template</strong> and reports exact <code>[file:line]</code> error codes so you (or your AI agent) can fix issues before publishing:</p>\n<table>\n<thead>\n<tr><th>Validation Code</th><th>What It Catches</th><th>How to Fix</th></tr>\n</thead>\n<tbody>\n<tr><td><code>COMMERCE_CUSTOM_CHECKOUT_FORBIDDEN</code> / <code>COMMERCE_HARDCODED_GATEWAY</code></td><td>Custom checkout payment forms or hardcoded <code>value=\"razorpay\"</code> / <code>stripe</code> / <code>cod</code> inputs.</td><td>Remove custom payment forms so Caartzee Platform Checkout renders real enabled gateways, shipping, tax &amp; COD advance.</td></tr>\n<tr><td><code>COMMERCE_DUMMY_LOREM</code> / <code>COMMERCE_DUMMY_ARRAY</code> / <code>COMMERCE_DUMMY_CONTACT</code></td><td>Hardcoded <code>Lorem ipsum</code>, <code>dummyProducts</code> arrays, or <code>test@example.com</code>.</td><td>Bind real Candy variables (<code>{{ products }}</code>, <code>{{ product.title }}</code>, <code>{{ shop.email }}</code>).</td></tr>\n<tr><td><code>COMMERCE_SYNTHETIC_VARIANT_ID</code> / <code>COMMERCE_INVENTED_ENDPOINT</code></td><td>Fake <code>-default</code> variant IDs or invented <code>fetch('/api/checkout')</code> calls.</td><td>Use real <code>{{ variant.id }}</code> and <code>window.caartzeeAddToCart</code> / <code>data-caartzee-add-to-cart</code>.</td></tr>\n<tr><td><code>THEME_EDITOR_MISSING_SCHEMA</code> / <code>THEME_EDITOR_MISSING_BLOCK_ATTRS</code></td><td>Section missing <code>{% schema %}</code> JSON or <code>section.blocks</code> loop missing <code>{{ block.candy_attributes }}</code>.</td><td>Add valid <code>{% schema %}</code> with <code>name</code> &amp; <code>settings</code> and emit <code>{{ block.candy_attributes }}</code> on each block element.</td></tr>\n<tr><td><code>THEME_EDITOR_UNDECLARED_SETTING</code></td><td>Template uses <code>section.settings.&lt;id&gt;</code> not declared in <code>{% schema %}</code>.</td><td>Declare the setting in <code>{% schema %}</code> so merchants can edit it in Theme Editor.</td></tr>\n<tr><td><code>THEME_LAYOUT_MISSING_HEADER</code> / <code>CANDY_UNBALANCED_IF</code></td><td>Missing <code>{{ content_for_header }}</code> / <code>{{ content_for_layout }}</code> or unclosed Liquid tags.</td><td>Include both layout tags in <code>layout/theme.candy</code> and close all <code>{% if %}</code> / <code>{% for %}</code> blocks.</td></tr>\n</tbody>\n</table>"
+      },
+      {
+        "language": "powershell",
+        "code": "# Run full validation across all sections, templates, and live commerce hooks before pushing\nnpx.cmd caartzee-theme validate .\nnpx.cmd caartzee-theme test . --json\nnpx.cmd caartzee-theme build .\nnpx.cmd caartzee-theme push ."
+      }
+    ]
+  }
+]

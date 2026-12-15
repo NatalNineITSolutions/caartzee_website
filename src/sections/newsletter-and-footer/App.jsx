@@ -1,35 +1,26 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { ShinyButton } from '@/components/ui/shiny-button';
-import icons from './icons.json';
+import { Instagram, Linkedin, MessageCircle, Youtube } from 'lucide-react';
 
 const WHATSAPP_URL =
   'https://wa.me/918122471994?text=Hi%20Caartzee%2C%20I%20would%20like%20to%20book%20a%20free%2030-minute%20demo%20for%20my%20retail%20shop.';
 
 const groups = [
   [
-    'Platform',
+    'For retailers',
     [
       ['Online Store Builder', '#solution'],
-      ['How the Demo Works', '#how-it-works'],
-      ['Plans from Rs. 499', '#plans'],
-      ['Questions & Answers', '#faq'],
-    ],
-  ],
-  [
-    'Developers',
-    [
-      ['Developers Partnership', '#developers-partnership'],
-      ['Storefront APIs', '/documentation'],
-      ['Affiliate & Partner Program', '/affiliates'],
-      ['Themes & Plugins', '/plugins'],
+      ['Free demo', '#how-it-works'],
+      ['Plans from ₹499', '#plans'],
+      ['FAQs', '#faq'],
     ],
   ],
   [
     'Company',
     [
       ['About Caartzee', '/about'],
-      ['Retailers in Tamil Nadu', '#tamil-nadu'],
+      ['Shop examples', '#tamil-nadu'],
       ['Success Stories', '/success-stories'],
       ['Contact Us', '/contact-us'],
     ],
@@ -37,10 +28,19 @@ const groups = [
   [
     'Connect',
     [
-      ['WhatsApp Demo', WHATSAPP_URL],
-      ['LinkedIn', 'https://www.linkedin.com'],
-      ['Instagram', 'https://www.instagram.com'],
-      ['YouTube', 'https://www.youtube.com'],
+      ['WhatsApp Demo', WHATSAPP_URL, MessageCircle],
+      ['LinkedIn', 'https://www.linkedin.com/company/natal-nine-it-solution/', Linkedin],
+      ['Instagram', 'https://www.instagram.com/caartzee', Instagram],
+      ['YouTube', 'https://youtube.com/@natalnine', Youtube],
+    ],
+  ],
+  [
+    'For developers',
+    [
+      ['Become a partner', '/affiliates'],
+      ['Documentation', '/documentation'],
+      ['Themes', '/themes'],
+      ['Plugins', '/plugins'],
     ],
   ],
 ];
@@ -76,7 +76,7 @@ export default function App() {
   }, [modal]);
 
   return (
-    <main>
+    <>
       <footer className="footer">
         <div className="card">
           <div className="top">
@@ -158,7 +158,7 @@ export default function App() {
                 <div aria-live="polite">
                   {sent
                     ? 'Thanks! Our Caartzee team will reach out to schedule your free demo.'
-                    : 'Get a free 30-minute demo walkthrough or developer partner updates from Caartzee.'}
+                    : 'Leave your number or email for a free demo in Tamil or English.'}
                 </div>
                 <ShinyButton
                   type="submit"
@@ -172,19 +172,17 @@ export default function App() {
 
           <nav aria-label="Footer">
             <div className="columns">
-              {groups.map(([title, links], g) => (
-                <div className="column" key={title}>
+              {groups.map(([title, links]) => (
+                <div className="column" key={title} id={title === 'For developers' ? 'developers-partnership' : undefined}>
                   <div className="column-title">{title}</div>
                   <ul>
-                    {links.map(([label, url], i) => (
+                    {links.map(([label, url, Icon]) => (
                       <li key={label}>
                         <a
                           href={url}
                           {...(url.startsWith('https:') ? { target: '_blank', rel: 'noreferrer' } : {})}
                         >
-                          {g === 3 && icons[i] && (
-                            <span className="social-icon" dangerouslySetInnerHTML={{ __html: icons[i] }} />
-                          )}
+                          {Icon && <Icon size={14} aria-hidden="true" />}
                           {label}
                         </a>
                       </li>
@@ -197,7 +195,7 @@ export default function App() {
 
           <a className="status" href="#demo-form">
             <i />
-            All Systems Operational · Tamil Nadu Retail Support Active
+            Get help in Tamil or English
           </a>
         </div>
 
@@ -274,6 +272,6 @@ export default function App() {
           </section>
         </div>
       )}
-    </main>
+    </>
   );
 }

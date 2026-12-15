@@ -26,7 +26,7 @@ export const footerNavColumns: FooterLinkColumn[] = [
       { label: 'About Us', href: '/about' },
       { label: 'Contact Us', href: '/contact-us' },
       { label: 'Careers', href: '/career' },
-      { label: 'Partner With Us', href: '/why-choose-us' },
+      { label: 'Partner With Us', href: '/developers/explore' },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const footerNavColumns: FooterLinkColumn[] = [
       { label: 'Help Center', href: '/support' },
       { label: 'Documentation', href: '/documentation' },
       { label: 'Blog', href: '/blog' },
-      { label: 'Developer Resources', href: '/tutorial' },
+      { label: 'Developer Resources', href: '/developers' },
     ],
   },
   {
@@ -56,8 +56,8 @@ export interface FooterSocialLink {
 }
 
 export const footerSocialLinks: FooterSocialLink[] = [
-  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61551430929394#', icon: '/images/icons/facebook-dark.svg' },
-  { label: 'Instagram', href: 'https://www.instagram.com/caartzee', icon: '/images/icons/instagram-dark.svg' },
-  { label: 'Youtube', href: 'https://youtube.com/@natalnine', icon: '/images/icons/youtube-dark.svg' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/natal-nine-it-solution/', icon: '/images/icons/linkedin-dark.svg' },
+  { label: 'GitHub', href: 'https://github.com/natalNineITSolutions/', icon: 'github' },
+  { label: 'Instagram', href: 'https://www.instagram.com/caartzee/', icon: '/images/icons/instagram-dark.svg' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/caartzee', icon: '/images/icons/linkedin-dark.svg' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@CaartzeeRetail', icon: '/images/icons/youtube-dark.svg' },
 ];

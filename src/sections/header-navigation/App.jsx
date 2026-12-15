@@ -6,34 +6,29 @@ const WHATSAPP_URL = 'https://wa.me/918122471994?text=Hi%20Caartzee%2C%20I%20wou
 
 const menus = {
   Features: [
-    ['Sound Familiar?', '#problems'],
-    ['Online Store Builder', '#solution'],
-    ['Orders Dashboard', '#solution'],
-    ['Payments & Delivery', '#solution'],
-    ['Tamil & English Support', '#solution'],
+    ['Selling on WhatsApp', '#problems'],
+    ['Online store builder', '#solution'],
+    ['Payments & delivery', '#integrations'],
+    ['Shop examples', '#tamil-nadu'],
   ],
-  'How it Works': [
-    ['3-Step Free Demo', '#how-it-works'],
-    ['Plans from Rs. 499', '#plans'],
-    ['Who It Is For', '#tamil-nadu'],
-    ['Customer Stories', '#testimonial'],
-  ],
-  Developers: [
-    ['Developers Partnership', '#developers-partnership'],
-    ['Storefront APIs & SDK', '/documentation'],
-    ['Theme & Plugin Partners', '#developers-partnership'],
-    ['Agency Revenue Share', '#developers-partnership'],
+  'How it works': [
+    ['Your free demo', '#how-it-works'],
+    ['Compare plans', '#plans'],
+    ['Retailer story', '#testimonial'],
   ],
 };
 
-const items = ['Features', 'How it Works', 'Plans', 'Developers', 'FAQ'];
+const items = ['Features', 'How it works', 'Plans', 'FAQ', 'Become a partner'];
 
 const quickSearchLinks = [
-  { label: 'Book a free 30-minute demo', href: '#demo-form' },
-  { label: 'Simple plans starting at Rs. 499/mo', href: '#plans' },
-  { label: 'Online store builder & orders dashboard', href: '#solution' },
-  { label: 'Developers Partnership & Storefront APIs', href: '#developers-partnership' },
-  { label: 'Questions owners ask (FAQ)', href: '#faq' },
+  { label: 'Become a partner — Developers & Agencies', href: '/developers' },
+  { label: 'Free 30-minute demo in Tamil or English', href: '#demo-form' },
+  { label: 'Plans from ₹499/month', href: '#plans' },
+  { label: 'Online store builder, orders and stock', href: '#solution' },
+  { label: 'Share your store on WhatsApp', href: '#problems' },
+  { label: 'UPI payments and delivery', href: '#integrations' },
+  { label: 'Tamil Nadu shops and boutiques', href: '#tamil-nadu' },
+  { label: 'Common questions (FAQ)', href: '#faq' },
 ];
 
 function Icon({ type = 'search', ...props }) {
@@ -169,7 +164,7 @@ export default function App() {
   );
 
   return (
-    <main className="app">
+    <div className="app">
       {(search || mobile) && (
         <div
           className={'backdrop ' + (mobile ? 'mobile-backdrop' : '')}
@@ -206,7 +201,14 @@ export default function App() {
                     ) : (
                       <NavLink
                         className="nav-control"
-                        entry={[name, name === 'Plans' ? '#plans' : '#faq']}
+                        entry={[
+                          name,
+                          name === 'Plans'
+                            ? '#plans'
+                            : name === 'Become a partner'
+                              ? '/developers'
+                              : '#faq',
+                        ]}
                       />
                     )}
                     {menus[name] && (
@@ -240,7 +242,7 @@ export default function App() {
                         ref={inputRef}
                         aria-label="Search Caartzee"
                         type="search"
-                        placeholder="Search plans, features, developers..."
+                        placeholder="Search plans, features, payments..."
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                       />
@@ -370,7 +372,14 @@ export default function App() {
                             </button>
                           ) : (
                             <NavLink
-                              entry={[name, name === 'Plans' ? '#plans' : '#faq']}
+                              entry={[
+                                name,
+                                name === 'Plans'
+                                  ? '#plans'
+                                  : name === 'Become a partner'
+                                    ? '/developers'
+                                    : '#faq',
+                              ]}
                               onNavigate={closeMobile}
                             />
                           )}
@@ -422,11 +431,11 @@ export default function App() {
         </button>
         <div className="download-grid">
           <div>
-            <h3 id="download-title">Book your free 30-min demo</h3>
-            <p className="modal-sub">We will show you a live store with products like yours.</p>
+            <h3 id="download-title">Book a free 30-minute demo</h3>
+            <p className="modal-sub">See how customers order from a shop like yours.</p>
             {modalSubmitted ? (
               <p className="modal-sub" style={{ opacity: 1, color: '#3c315b' }}>
-                Thank you! Our Tamil Nadu retail team will call you back within minutes during working hours.
+                Thank you! We’ll call you to arrange your demo.
               </p>
             ) : (
               <form
@@ -469,8 +478,8 @@ export default function App() {
                       new CustomEvent('caartzee-toast', {
                         detail: {
                           type: 'success',
-                          title: 'Free Demo Booked!',
-                          description: `Thanks ${modalForm.name}! Our team will call ${cleanPhone} shortly.`,
+                          title: 'Demo request received',
+                          description: `Thanks ${modalForm.name}! We’ll call ${cleanPhone} to arrange your demo.`,
                         },
                       })
                     );
@@ -517,11 +526,11 @@ export default function App() {
                   value={modalForm.category}
                   onChange={(e) => setModalForm({ ...modalForm, category: e.target.value })}
                 >
-                  <option>Clothing and boutique</option>
+                  <option value="Clothing and boutique">Sarees, clothing and boutiques</option>
                   <option>Grocery and provisions</option>
                   <option>Electronics and mobiles</option>
                   <option>Gifts and home decor</option>
-                  <option>D2C brands</option>
+                  <option value="D2C brands">My own brand</option>
                   <option>Other retail shop</option>
                 </select>
                 <ShinyButton
@@ -530,27 +539,24 @@ export default function App() {
                   disabled={modalSubmitting}
                   style={{ width: '100%', padding: '14px 24px', fontSize: '16px' }}
                 />
-                <p className="modal-note">Free, no card needed. Tamil &amp; English support.</p>
+                <p className="modal-note">Choose Tamil or English. No card needed.</p>
               </form>
             )}
           </div>
           <div className="extensions">
-            <h3>Prefer to chat or partner?</h3>
-            <p className="modal-sub">Reach our team directly or explore our Developers Partnership.</p>
+            <h3>Have a question?</h3>
+            <p className="modal-sub">Ask us on WhatsApp or compare monthly plans.</p>
             <div className="extension-links">
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <span>Chat on WhatsApp</span>
               </a>
               <a href="#plans" onClick={() => setDownload(false)}>
-                <span>View Plans from Rs. 499/mo</span>
-              </a>
-              <a href="#developers-partnership" onClick={() => setDownload(false)}>
-                <span>Developers Partnership Program</span>
+                <span>See plans from ₹499/month</span>
               </a>
             </div>
           </div>
         </div>
       </dialog>
-    </main>
+    </div>
   );
 }

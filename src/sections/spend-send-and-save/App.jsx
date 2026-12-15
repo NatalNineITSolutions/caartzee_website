@@ -5,101 +5,75 @@ import { ShinyButton } from '@/components/ui/shiny-button';
 const demoSteps = [
   {
     num: '1',
-    title: 'Pick a time',
-    text: 'Book a slot that suits you. It takes less than a minute.',
-    src: '/video/landing/payments-delivery.mp4',
+    title: 'Tell us about your shop',
+    text: 'Tell us what you sell and when to call. We’ll arrange a free 30-minute demo.',
+    src: '/video/landing/language-support.mp4',
   },
   {
     num: '2',
-    title: 'See it with your products',
-    text: 'We walk you through a store built for a shop like yours, and answer every question.',
+    title: 'See how to list a product',
+    text: 'Watch us add photos, set prices and show which sizes and colours are available.',
     src: '/video/The_Caartzee_Business_Ecosyste.mp4',
   },
   {
     num: '3',
-    title: 'Decide in your own time',
-    text: 'If it fits, we help you get started. If not, you have lost nothing.',
-    src: '/videos/sales navigator.mp4',
+    title: 'Follow a sample order',
+    text: 'See what your customer sees at checkout, then check the payment and delivery details in your shop.',
+    src: '/video/landing/payments-delivery.mp4',
   },
+];
+
+const storeFeatures = [
+  'Your own website address',
+  'Coupons and special offers',
+  'Delivery options',
+  'Digital products',
+  'Email newsletters',
+  'Text messages for customers',
 ];
 
 const plans = [
   {
     name: 'Starter',
-    desc: 'For small businesses beginning their journey',
-    price: '₹499.00',
-    period: 'Per Month',
-    ctaHref: 'https://app.caartzee.com/signup',
-    popular: false,
+    desc: 'For your first online shop',
+    price: '₹499',
     features: [
-      '1 Online Store',
-      'Up to 100 Products',
-      'Up to 10 Pages',
-      '3 Blog Posts',
-      '50 GB Storage',
-      'Basic Inventory Management',
-      'Coupon System',
-      'Campaign Management',
-      'Digital Products',
-      'Custom Domain',
-      'Newsletter Integration',
-      'Cloud Storage',
-      'Shipping Plugin',
-      'SMS Gateway',
+      'Up to 100 products',
+      'Basic stock tracking',
+      ...storeFeatures,
+      'Up to 10 pages and 3 blog posts',
+      '50 GB of storage',
     ],
   },
   {
     name: 'Professional',
-    desc: 'For scaling businesses',
-    price: '₹1024.00',
-    period: 'Per Month',
-    ctaHref: 'https://app.caartzee.com/signup',
+    desc: 'For online and in-store sales',
+    price: '₹1,024',
     popular: true,
     features: [
-      '1 Online Store',
-      'Up to 300 Products',
-      'Up to 20 Pages',
-      '10 Blog Posts',
-      '100 GB Storage',
-      'Advanced Inventory Management',
-      'Campaign Management',
-      'Coupon System',
-      'Digital Products Support',
-      'Custom Domain',
-      'Newsletter Integration',
-      'Testimonials Module',
-      'App API Access',
-      'Cloud Storage',
-      'POS Integration',
-      'Shipping Plugin',
-      'SMS Gateway',
+      'Up to 300 products',
+      'Advanced stock tracking',
+      'In-store billing',
+      ...storeFeatures,
+      'Customer testimonials',
+      'Connect your own mobile app',
+      'Up to 20 pages and 10 blog posts',
+      '100 GB of storage',
     ],
   },
   {
     name: 'Ultimate',
-    desc: 'For large businesses & brands, Custom Pricing',
+    desc: 'For a larger product range',
     price: '₹2,000',
-    period: 'Per Month',
-    ctaHref: 'https://app.caartzee.com/signup',
-    popular: false,
     features: [
-      '1 Online Store',
-      'Up to 500 Products',
-      'Up to 30 Pages',
-      '20 Blog Posts',
-      '500 GB Storage',
-      'Advanced Inventory Management',
-      'Campaign Management',
-      'Coupon System',
-      'Digital Products Support',
-      'Custom Domain',
-      'Newsletter Integration',
-      'Testimonials Module',
-      'App API Access',
-      'Cloud Storage',
-      'POS Integration',
-      'Shipping Plugin',
-      'SMS Gateway',
+      'Up to 500 products',
+      'Advanced stock tracking',
+      'In-store billing',
+      ...storeFeatures,
+      'Customer testimonials',
+      'Connect your own mobile app',
+      'Up to 30 pages and 20 blog posts',
+      '500 GB of storage',
     ],
   },
 ];
@@ -143,7 +117,7 @@ export default function App() {
   const sectionRef = useRef(null);
   const [revealed, setRevealed] = useState(false);
   const [spread, setSpread] = useState(0);
-  const [expandedPlans, setExpandedPlans] = useState({ Starter: true, Professional: true, Ultimate: true });
+  const [expandedPlans, setExpandedPlans] = useState({});
 
   useEffect(() => {
     const checkScroll = () => {
@@ -182,14 +156,14 @@ export default function App() {
   };
 
   return (
-    <main>
+    <>
       <section className="spend-section" id="how-it-works" ref={sectionRef}>
         <div className="intro">
           <div className="heading-group">
             <h2 className="display-title">
-              Three easy steps,
+              Your free demo
               <br />
-              no <BrandEmblem /> pressure
+              in <BrandEmblem /> three steps
             </h2>
             <a className="see-more" href="#demo-form">
               Book my free demo <Arrow />
@@ -208,7 +182,7 @@ export default function App() {
                 strokeLinejoin="round"
               />
             </svg>
-            How the free demo works
+            In Tamil or English
           </div>
           <div className="cards">
             {demoSteps.map((step, index) => (
@@ -219,14 +193,14 @@ export default function App() {
 
         <div className="plans-wrap" id="plans">
           <div className="plans-head">
-            <h2>Simple plans, starting at ₹499</h2>
-            <p>Pick the plan that fits your shop today and move up as you grow.</p>
+            <h2>Online store plans from ₹499/month</h2>
+            <p>Each plan includes one online store. Choose by the number of products you sell.</p>
           </div>
 
           <div className="plans-grid">
             {plans.map((plan) => {
               const isExpanded = expandedPlans[plan.name];
-              const visibleFeatures = isExpanded ? plan.features : plan.features.slice(0, 6);
+              const visibleFeatures = isExpanded ? plan.features : plan.features.slice(0, 5);
               return (
                 <article key={plan.name} className={`plan-card ${plan.popular ? 'popular' : ''}`}>
                   <div>
@@ -236,13 +210,13 @@ export default function App() {
                     </div>
                     <p className="plan-desc">{plan.desc}</p>
                     <div className="plan-price">{plan.price}</div>
-                    <p className="plan-period">{plan.period}</p>
+                    <p className="plan-period">per month</p>
                     <ShinyButton
                       label="Get started"
                       fillColor={plan.popular ? '#6d3df5' : '#14121f'}
                       accentColor={plan.popular ? '#ffffff' : '#6d3df5'}
                       accentSoftColor="#ede9fe"
-                      onClick={() => window.open(plan.ctaHref, '_blank', 'noopener,noreferrer')}
+                      onClick={() => window.open('https://app.caartzee.com/signup', '_blank', 'noopener,noreferrer')}
                       style={{ width: '100%', height: '52px', fontSize: '16.5px', marginBottom: '24px' }}
                     />
                     <ul className="plan-features">
@@ -256,8 +230,8 @@ export default function App() {
                       ))}
                     </ul>
                   </div>
-                  <button type="button" className="plan-toggle" onClick={() => togglePlan(plan.name)}>
-                    {isExpanded ? 'View Less' : `View All ${plan.features.length} Features`}
+                  <button type="button" className="plan-toggle" aria-expanded={!!isExpanded} onClick={() => togglePlan(plan.name)}>
+                    {isExpanded ? 'Show less' : 'See all features'}
                   </button>
                 </article>
               );
@@ -265,10 +239,10 @@ export default function App() {
           </div>
 
           <p className="plans-footnote">
-            Not sure which plan fits? Tell us about your shop on the demo call and we will point you to the right one.
+            Payment providers and couriers charge separately. Ask us about costs during your free demo.
           </p>
         </div>
       </section>
-    </main>
+    </>
   );
 }

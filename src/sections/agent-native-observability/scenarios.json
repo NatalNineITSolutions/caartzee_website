@@ -1,0 +1,106 @@
+[
+  {
+    "id": "candy-cli",
+    "label": "Install Candy UI",
+    "steps": [
+      {
+        "type": "input",
+        "text": "Scaffold a luxury dark streetwear storefront using futuristic Candy UI sections, wire real store products, and validate all Theme Editor schemas."
+      },
+      {
+        "type": "step",
+        "text": "Inspecting Candy Studio Registry (46 sections) via Caartzee Candy MCP."
+      },
+      {
+        "type": "tool",
+        "pending": "Loading Candy MCP tools…",
+        "text": "Loaded tools, used [[strong:Caartzee Candy MCP]] integration [[dim:›]]"
+      },
+      {
+        "type": "step",
+        "text": "Installed 3 futuristic sections with SHA-256 checksum verification and scoped CSS markers."
+      },
+      {
+        "type": "title",
+        "text": "Candy CLI — Installed Sections (.candy-registry.lock.json)"
+      },
+      {
+        "type": "table",
+        "head": ["Section ID", "Category", "Tokens", "Schema", "Integrity"],
+        "align": ["l", "l", "l", "l", "r"],
+        "rows": [
+          ["hero-spotlight-kinetic", "Hero", "--sf-font-heading", "7 settings + blocks", "[[ok:SHA-256 OK]]"],
+          ["product-grid-3d-tilt", "Products", "--sf-color-primary", "products + cart", "[[ok:SHA-256 OK]]"],
+          ["promo-holographic-drop", "Promotional", "--sf-font-body", "campaigns + timer", "[[ok:SHA-256 OK]]"]
+        ]
+      },
+      { "type": "spacer" },
+      {
+        "type": "text",
+        "text": "[[accent:→]] Run [[info:npx @caartzee/theme-sdk validate]] — [[ok:0 errors, 0 XSS risks]], Theme Editor live preview ready."
+      }
+    ]
+  },
+  {
+    "id": "bridge-21st",
+    "label": "21st.dev Bridge",
+    "steps": [
+      {
+        "type": "input",
+        "text": "Take this 21st.dev Commerce Hero TSX component and convert it into a merchant-editable native .candy section bound to real Caartzee categories."
+      },
+      {
+        "type": "tool",
+        "pending": "Running convert_ui_to_candy_section…",
+        "text": "Converted via [[strong:Candy Bridge]] — JSX + Tailwind → native .candy + scoped CSS [[dim:›]]"
+      },
+      {
+        "type": "table",
+        "head": ["Check", "Result", "Details"],
+        "align": ["l", "l", "l"],
+        "rows": [
+          ["React / Framer Motion removed", "[[ok:PASS]]", "Pure SSR HTML + CSS transitions"],
+          ["Merchant Design Tokens", "[[ok:PASS]]", "var(--sf-font-heading), var(--sf-color-primary)"],
+          ["Theme Editor Contract", "[[ok:PASS]]", "{% schema %} + {{ block.candy_attributes }}"],
+          ["Commerce Bindings", "[[ok:PASS]]", "categories, products, cart (.js-add-to-cart)"]
+        ]
+      },
+      { "type": "spacer" },
+      {
+        "type": "text",
+        "text": "[[accent:→]] Saved [[strong:sections/hero-commerce-cards.candy]] — editable live inside Merchant Theme Editor."
+      }
+    ]
+  },
+  {
+    "id": "storefront-sdk",
+    "label": "Headless V2 SDK",
+    "steps": [
+      {
+        "type": "input",
+        "text": "Connect our React storefront to river.caartzee.com using @caartzee/storefront-sdk with live combo campaigns, guest cart, and Razorpay checkout."
+      },
+      {
+        "type": "tool",
+        "pending": "Querying Storefront MCP & V2 APIs…",
+        "text": "Verified [[strong:@caartzee/storefront-sdk]] — 99+ V2 endpoints ready [[dim:›]]"
+      },
+      {
+        "type": "table",
+        "head": ["Endpoint", "Purpose", "Status"],
+        "align": ["l", "l", "r"],
+        "rows": [
+          ["GET /api/developer/v2/bootstrap", "Store config, currency, custom CSS/JS", "[[ok:200 OK]]"],
+          ["POST /api/developer/v2/cart", "Guest cart + automatic combo evaluation", "[[ok:200 OK]]"],
+          ["GET /api/developer/v2/site/payment-gateway-list", "Razorpay, Cashfree, Stripe & COD", "[[ok:200 OK]]"],
+          ["POST /api/developer/v2/checkout", "Verified order creation & webhooks", "[[ok:200 OK]]"]
+        ]
+      },
+      { "type": "spacer" },
+      {
+        "type": "text",
+        "text": "[[accent:→]] Zero hardcoded credentials — scoped publishable key [[info:cz_live_...]] connected cleanly."
+      }
+    ]
+  }
+]

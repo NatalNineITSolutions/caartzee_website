@@ -3,20 +3,28 @@ import { useState } from 'react';
 
 const faqs = [
   {
-    q: 'Do I need technical skills?',
-    a: 'No. Our team sets things up with you and explains each step in plain language.',
+    q: 'How much does it cost to start an online store?',
+    a: 'The Starter plan costs ₹499 a month for up to 100 products. Payment and delivery charges depend on the providers you choose.',
   },
   {
-    q: 'Is the demo really free?',
-    a: 'Yes. There is no charge and no card needed to see how Caartzee works.',
+    q: 'Can I get help in Tamil?',
+    a: 'Yes. Ask for a free 30-minute demo in Tamil or English. You don’t need a card or a paid plan to see how it works.',
   },
   {
-    q: 'How long to start selling online?',
-    a: 'Most retail shops go live within 24 to 48 hours once your product list and prices are ready, with guided onboarding from our team.',
+    q: 'What do I need to set up my shop?',
+    a: 'Start with your shop name, product photos, prices and stock details. We can walk you through adding products and choosing payment and delivery options.',
   },
   {
-    q: 'Is Caartzee a good Shopify alternative for Indian retailers?',
-    a: 'Caartzee is built for Indian businesses, with simple plans from Rs. 499 per month, UPI & local shipping support, and help in Tamil or English. We are happy to show you the differences in the demo.',
+    q: 'Can I keep selling through WhatsApp and Instagram?',
+    a: 'Yes. Share your store link in a chat, on WhatsApp Status or in your Instagram bio. Customers can open the link and order on your website.',
+  },
+  {
+    q: 'Can customers pay by UPI or cash on delivery?',
+    a: 'Yes. You can accept UPI and card payments. You can also turn on cash on delivery and set a handling fee if needed.',
+  },
+  {
+    q: 'Can I deliver locally and ship to other cities?',
+    a: 'Yes. Set different delivery charges by city or state. For example, offer free delivery in Coimbatore and charge for shipping to Salem.',
   },
 ];
 
@@ -24,12 +32,12 @@ export default function App() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <main>
+    <>
       <section className="disclosures" id="faq" aria-label="Questions owners ask">
         <div className="faq-container">
           <div className="faq-head">
-            <h2>Good questions, honest answers</h2>
-            <p>Everything retail owners across Tamil Nadu ask before booking a free demo.</p>
+            <h2>Questions shop owners ask</h2>
+            <p>Get help with setup, payments and delivery.</p>
           </div>
           <div className="faq-list">
             {faqs.map((item, idx) => {
@@ -56,16 +64,10 @@ export default function App() {
 
         <div className="disclosure-copy">
           <p>
-            Plans start at Rs. 499/month. Payment gateway transaction charges and third-party courier delivery rates
-            apply as per your chosen provider. Review Caartzee&apos;s{' '}
-            <a href="/terms-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a> for complete details.
-          </p>
-          <p>
-            Developers and agencies joining the Caartzee Developers Partnership receive API sandbox access, technical
-            documentation, and transparent partner revenue terms.
+            Read Caartzee’s <a href="/terms-conditions">Terms</a> and <a href="/privacy-policy">Privacy Policy</a> for complete details.
           </p>
         </div>
       </section>
-    </main>
+    </>
   );
 }
